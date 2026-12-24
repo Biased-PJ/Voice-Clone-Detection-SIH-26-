@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOOM — Scroll Intro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Loading Overlay -->
+    <div id="loader" class="loader" aria-live="polite">
+      <div class="loader__inner">
+        <span class="loader__label">SUMMONING</span>
+        <div class="loader__bar-track">
+          <div id="loader-bar" class="loader__bar-fill"></div>
+        </div>
+        <span id="loader-percent" class="loader__percent">0%</span>
+      </div>
+    </div>
+
+    <!-- Scrollable Container -->
+    <main id="scroll-track" class="scroll-track">
+      <!-- Pinned Viewport Stage -->
+      <section id="pin-stage" class="pin-stage" aria-label="3D Character Intro">
+        <!-- Layer 1: Atmospheric Glow & background.jpg Backdrop -->
+        <div class="backdrop" aria-hidden="true">
+          <div id="scroll-bg-image" class="scroll-bg-image"></div>
+          <div id="purple-glow" class="glow glow--purple"></div>
+          <div class="vignette"></div>
+        </div>
+
+        <!-- Layer 2: Split Title Behind the 3D Model -->
+        <div class="title-layer" aria-hidden="true">
+          <div id="hero-title-wrap" class="hero-title-wrap">
+            <h1 id="hero-title" class="hero-title" aria-label="DOOM">
+              <span id="title-do" class="hero-title__half hero-title__half--left">DO</span><span id="title-om" class="hero-title__half hero-title__half--right">OM</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Layer 3: Three.js Transparent WebGL Canvas -->
+        <canvas id="webgl-canvas" class="webgl-canvas"></canvas>
+
+        <!-- Layer 4: Editorial Feature Callouts (Act 3) -->
+        <div id="features-layer" class="features-layer" aria-live="polite">
+          <h2 id="features-heading" class="features-heading">Features</h2>
+
+          <article id="feature-card-0" class="feature-item feature-item--right" style="--accent: #e09648;">
+            <div class="feature-item__meta">
+              <span class="feature-item__num">01</span>
+              <span class="feature-item__rule"></span>
+            </div>
+            <h2 class="feature-item__title">Live call analysis</h2>
+            <p class="feature-item__desc">
+              Detects AI-cloned voices and scam intent in real time using microphone audio.
+            </p>
+          </article>
+
+          <article id="feature-card-1" class="feature-item feature-item--left feature-item--shift-left" style="--accent: #d94c57;">
+            <div class="feature-item__meta">
+              <span class="feature-item__num">02</span>
+              <span class="feature-item__rule"></span>
+            </div>
+            <h2 class="feature-item__title">Recorded audio analysis</h2>
+            <p class="feature-item__desc">
+              Supports uploaded WAV, MP3, FLAC, and WebM files with a full forensic breakdown.
+            </p>
+          </article>
+
+          <article id="feature-card-2" class="feature-item feature-item--right feature-item--shift-right" style="--accent: #56a8e8;">
+            <div class="feature-item__meta">
+              <span class="feature-item__num">03</span>
+              <span class="feature-item__rule"></span>
+            </div>
+            <h2 class="feature-item__title">Dual-signal risk detection</h2>
+            <p class="feature-item__desc">
+              Combines synthetic-voice probability with conversational scam-pattern scoring.
+            </p>
+          </article>
+
+          <article id="feature-card-3" class="feature-item feature-item--left" style="--accent: #a66ee0;">
+            <div class="feature-item__meta">
+              <span class="feature-item__num">04</span>
+              <span class="feature-item__rule"></span>
+            </div>
+            <h2 class="feature-item__title">Multilingual scam detection</h2>
+            <p class="feature-item__desc">
+              Covers English, Hindi, Hinglish, Bengali, Marathi, Telugu, and Tamil.
+            </p>
+          </article>
+
+          <article id="feature-card-4" class="feature-item feature-item--right feature-item--shift-right" style="--accent: #e0be53;">
+            <div class="feature-item__meta">
+              <span class="feature-item__num">05</span>
+              <span class="feature-item__rule"></span>
+            </div>
+            <h2 class="feature-item__title">Call intelligence dashboard</h2>
+            <p class="feature-item__desc">
+              Provides call history, transcripts, risk scores, conclusions, and forensic details.
+            </p>
+          </article>
+
+          <article id="feature-card-5" class="feature-item feature-item--left" style="--accent: #45c77e;">
+            <div class="feature-item__meta">
+              <span class="feature-item__num">06</span>
+              <span class="feature-item__rule"></span>
+            </div>
+            <h2 class="feature-item__title">PDF reports</h2>
+            <p class="feature-item__desc">
+              Generates downloadable forensic reports for evidence, escalation, or record-keeping.
+            </p>
+          </article>
+        </div>
+
+        <!-- Layer 5: Minimal Progress Ticks & HUD Controls -->
+        <div id="crystal-progress" class="crystal-progress" aria-hidden="true">
+          <span class="crystal-progress__tick" data-index="0" style="--tick-color: #e09648;"></span>
+          <span class="crystal-progress__tick" data-index="1" style="--tick-color: #d94c57;"></span>
+          <span class="crystal-progress__tick" data-index="2" style="--tick-color: #56a8e8;"></span>
+          <span class="crystal-progress__tick" data-index="3" style="--tick-color: #a66ee0;"></span>
+          <span class="crystal-progress__tick" data-index="4" style="--tick-color: #e0be53;"></span>
+          <span class="crystal-progress__tick" data-index="5" style="--tick-color: #45c77e;"></span>
+        </div>
+
+        <div id="scroll-hint" class="scroll-hint">
+          <span class="scroll-hint__text">SCROLL TO REVEAL</span>
+          <span class="scroll-hint__line"></span>
+        </div>
+
+        <!-- Layer 6: Finale Throne Reveal + Supernova Whiteout -->
+        <div id="throne-stage" class="throne-stage" aria-hidden="true">
+          <img
+            id="throne-image"
+            class="throne-image"
+            alt="Doctor Doom seated on the marble and gold throne"
+          />
+          <div class="throne-vignette"></div>
+
+          <header id="throne-nav" class="throne-nav">
+            <nav class="throne-nav__links" aria-label="Primary Navigation">
+              <button class="throne-nav__btn" type="button" data-nav="home">HOME</button>
+              <button class="throne-nav__btn" type="button" data-nav="about">ABOUT US</button>
+              <button class="throne-nav__btn" type="button" data-nav="login">LOG IN</button>
+            </nav>
+          </header>
+
+          <div id="throne-center" class="throne-center">
+            <h2 id="throne-doom-title" class="throne-doom-title">D.O.O.M.</h2>
+            <p id="throne-doom-subtitle" class="throne-doom-subtitle">
+              Deepfake &amp; Oscillatory Origin Monitor
+            </p>
+            <div id="battleworld-cta" class="battleworld-cta">
+              <button id="battleworld-btn" class="battleworld-btn" type="button">
+                <span class="battleworld-btn__sheen" aria-hidden="true"></span>
+                <span class="battleworld-btn__label">Enter BattleWorld</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="supernova-overlay" class="supernova-overlay" aria-hidden="true">
+          <div id="supernova-core" class="supernova-core"></div>
+          <div id="supernova-ring" class="supernova-ring"></div>
+          <div id="supernova-flash" class="supernova-flash"></div>
+        </div>
+
+        <div class="hud-controls">
+          <button
+            id="audio-toggle-btn"
+            class="hud-btn is-hidden"
+            type="button"
+            aria-label="Enable audio"
+          >
+            Click anywhere to enable sound
+          </button>
+          <button
+            id="skip-intro-btn"
+            class="hud-btn hud-btn--secondary"
+            type="button"
+            aria-label="Skip intro"
+          >
+            Skip Intro
+          </button>
+          <button
+            id="replay-btn"
+            class="hud-btn hud-btn--secondary is-hidden"
+            type="button"
+            aria-label="Replay intro"
+          >
+            Replay Intro
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
