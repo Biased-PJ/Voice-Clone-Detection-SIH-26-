@@ -1,0 +1,9 @@
+{
+  "buildCommand": "npm run build && npm --prefix frontend install && npm --prefix frontend run build && mkdir -p dist/app && cp -r frontend/dist/* dist/app/",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/app", "destination": "/app/index.html" },
+    { "source": "/app/(.*)", "destination": "/app/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

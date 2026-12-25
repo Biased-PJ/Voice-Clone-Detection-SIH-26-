@@ -1142,6 +1142,10 @@ function setScrollProgressImmediate(progress) {
   ScrollTrigger.update();
 }
 
+function setAnimatingScrollbar(hidden) {
+  document.documentElement.classList.toggle('is-animating', hidden);
+}
+
 function setHudMode(mode) {
   const showReplay = mode === 'replay';
   replayBtn.classList.toggle('is-hidden', !showReplay);
@@ -1151,6 +1155,7 @@ function setHudMode(mode) {
 function stopAutoIntro({ pauseAudio = false } = {}) {
   if (!autoIntro.active) return;
   autoIntro.active = false;
+  setAnimatingScrollbar(false);
   if (pauseAudio && !doomAudio.paused) {
     doomAudio.pause();
   }
@@ -1404,6 +1409,7 @@ function startAutoIntro({ restart = false } = {}) {
   autoIntro.throneElapsed = 0;
   autoIntro.progress = 0;
   autoIntro.active = true;
+  setAnimatingScrollbar(true);
 
   if (restart) {
     setScrollProgressImmediate(0);
@@ -1414,6 +1420,8 @@ function startAutoIntro({ restart = false } = {}) {
 }
 
 function skipToEnd() {
+  autoIntro.active = false;
+  setAnimatingScrollbar(false);
   autoIntro.active = false;
   autoIntro.audioBlocked = false;
   snapFinale.triggered = true;
@@ -1478,16 +1486,61 @@ skipIntroBtn.addEventListener('click', (event) => {
   skipToEnd();
 });
 
+const getFrontendBaseUrl = () => {
+  if (import.meta.env.VITE_FRONTEND_URL) return import.meta.env.VITE_FRONTEND_URL.replace(/\/+$/, '');
+  return import.meta.env.PROD ? '/app' : 'http://127.0.0.1:3000';
+};
+
 battleworldBtn.addEventListener('click', (event) => {
   event.stopPropagation();
-  window.dispatchEvent(new CustomEvent('enter-battleworld'));
+  window.location.assign(`${getFrontendBaseUrl()}/dashboard`);
+});
+
+const scrollFeaturesBtn = document.getElementById('scroll-features-btn');
+const gauntletEnterBtn = document.getElementById('gauntlet-enter-btn');
+const footerNavBtns = Array.from(document.querySelectorAll('[data-footer-nav]'));
+
+if (scrollFeaturesBtn) {
+  scrollFeaturesBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    lenis.scrollTo('#gauntlet-features', { duration: 1.1 });
+  });
+}
+
+if (gauntletEnterBtn) {
+  gauntletEnterBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    window.location.assign(`${getFrontendBaseUrl()}/dashboard`);
+  });
+}
+
+footerNavBtns.forEach((btn) => {
+  btn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const target = btn.dataset.footerNav;
+    if (target === 'top') {
+      lenis.scrollTo(0, { duration: 1.2 });
+    } else if (target === 'features') {
+      lenis.scrollTo('#gauntlet-features', { duration: 1.0 });
+    } else if (target === 'dashboard') {
+      window.location.assign(`${getFrontendBaseUrl()}/dashboard`);
+    } else if (target === 'login') {
+      window.location.assign(`${getFrontendBaseUrl()}/oauth`);
+    }
+  });
 });
 
 throneNavBtns.forEach((btn) => {
   btn.addEventListener('click', (event) => {
     event.stopPropagation();
     const section = btn.dataset.nav;
-    window.dispatchEvent(new CustomEvent('battleworld-nav', { detail: { section } }));
+    if (section === 'home') {
+      window.location.assign('/');
+    } else if (section === 'login') {
+      window.location.assign(`${getFrontendBaseUrl()}/oauth`);
+    } else if (section === 'about') {
+      lenis.scrollTo('#gauntlet-features', { duration: 1.1 });
+    }
   });
 });
 
@@ -1610,6 +1663,7 @@ function animate() {
         // Stop autoscrolling once throne.jpg covers the whole screen at its bottom edge
         setScrollProgressImmediate(1);
         autoIntro.active = false;
+        setAnimatingScrollbar(false);
         setHudMode('replay');
       }
     }

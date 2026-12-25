@@ -1,0 +1,515 @@
+@import "tailwindcss";
+
+:root {
+  --doom-ivory: #f7f1df;
+  --doom-cream: #eee4c8;
+  --doom-gold: #c7a24b;
+  --doom-gold-soft: #e1c982;
+  --doom-ink: #342919;
+  --doom-muted: #75684c;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--doom-ivory);
+  color: var(--doom-ink);
+}
+
+/* D.O.O.M. throne palette: use ivory, parchment, antique gold, and dark brass. */
+[class*="bg-[#080d11]"],
+[class*="bg-[#060a0e]"],
+[class*="bg-[#05090d]"],
+[class*="bg-[#060a0f]"],
+[class*="bg-[#091117]"],
+[class*="bg-[#0a1117]"],
+[class*="bg-[#0d161d]"],
+[class*="bg-[#0d161e]"],
+[class*="bg-slate-950"],
+[class*="bg-slate-900"],
+[class*="bg-slate-800"] {
+  background-color: var(--doom-ivory) !important;
+}
+
+[class*="bg-teal-"],
+[class*="bg-cyan-"],
+[class*="bg-emerald-"] {
+  background-color: rgba(199, 162, 75, 0.12) !important;
+}
+
+[class*="border-slate-"],
+[class*="border-teal-"],
+[class*="border-cyan-"],
+[class*="border-emerald-"] {
+  border-color: rgba(128, 98, 43, 0.28) !important;
+}
+
+[class*="text-white"],
+[class*="text-slate-100"],
+[class*="text-slate-200"],
+[class*="text-slate-300"] {
+  color: var(--doom-ink) !important;
+}
+
+[class*="text-slate-400"],
+[class*="text-slate-500"],
+[class*="text-slate-600"] {
+  color: var(--doom-muted) !important;
+}
+
+[class*="text-teal-"],
+[class*="text-cyan-"],
+[class*="text-emerald-"] {
+  color: #8b6928 !important;
+}
+
+[class*="text-[#2dd4bf]"],
+[class*="text-[#22d3ee]"],
+[class*="#2dd4bf"],
+[class*="#22d3ee"] {
+  color: #9a7429 !important;
+}
+
+[class*="bg-[#0f2429]"],
+[class*="bg-[#15343c]"],
+[class*="bg-[#0d1c24]"],
+[class*="bg-[#142935]"],
+[class*="bg-[#17140e]"],
+[class*="bg-[#221c11]"] {
+  background-color: #eee4c8 !important;
+}
+
+[class*="from-teal-"],
+[class*="to-cyan-"],
+[class*="from-cyan-"],
+[class*="to-teal-"] {
+  --tw-gradient-from: var(--doom-gold-soft) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: var(--doom-gold) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+[class*="shadow-[0_0"],
+[class*="drop-shadow-[0_0"],
+[class*="blur-["] {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+[class*="bg-black/75"],
+[class*="bg-black/80"] {
+  background-color: rgba(238, 228, 200, 0.82) !important;
+  backdrop-filter: blur(10px) saturate(0.9) !important;
+}
+
+#voiceguardian-auth-modal {
+  background:
+    linear-gradient(145deg, rgba(255, 252, 242, 0.98), rgba(238, 228, 200, 0.98)) !important;
+  border: 1px solid rgba(156, 121, 53, 0.48) !important;
+  box-shadow:
+    0 28px 80px rgba(78, 58, 23, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  color: var(--doom-ink) !important;
+}
+
+#voiceguardian-auth-modal input,
+#voiceguardian-auth-modal select {
+  background: rgba(255, 252, 242, 0.88) !important;
+  border-color: rgba(128, 98, 43, 0.32) !important;
+  color: var(--doom-ink) !important;
+}
+
+#voiceguardian-auth-modal input::placeholder {
+  color: #9a8d70 !important;
+}
+
+#voiceguardian-auth-modal [class*="rounded-xl"][class*="grid-cols-2"] {
+  background: #ebe1c4 !important;
+  border-color: rgba(128, 98, 43, 0.28) !important;
+}
+
+#voiceguardian-auth-modal button[type="submit"] {
+  background: linear-gradient(135deg, #ead38d, #b88d38) !important;
+  color: #32240f !important;
+  box-shadow: 0 10px 28px rgba(160, 122, 50, 0.22) !important;
+}
+
+@keyframes pb-btn-ripple {
+  0% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.45); }
+  100% { box-shadow: 0 0 0 14px rgba(45, 212, 191, 0); }
+}
+
+.pb-primary-btn {
+  transition: transform 0.15s ease, box-shadow 0.25s ease;
+}
+.pb-primary-btn:hover {
+  transform: translateY(-1px) scale(1.015);
+}
+.pb-primary-btn:active {
+  transform: translateY(0) scale(0.98);
+  animation: pb-btn-ripple 0.5s ease-out;
+}
+
+/* Editorial throne system: square geometry, fine rules, and no dashboard "AI slop" glass. */
+[class*="rounded"] {
+  border-radius: 0 !important;
+}
+
+[class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[class*="shadow"] {
+  box-shadow: none !important;
+}
+
+body {
+  background:
+    linear-gradient(rgba(128, 98, 43, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(128, 98, 43, 0.035) 1px, transparent 1px),
+    var(--doom-ivory) !important;
+  background-size: 56px 56px !important;
+  background-attachment: fixed;
+  font-family: "Plus Jakarta Sans", Georgia, serif;
+}
+
+header,
+footer,
+aside,
+main {
+  letter-spacing: -0.01em;
+}
+
+button,
+input,
+select {
+  border-radius: 0 !important;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease !important;
+}
+
+button:hover {
+  transform: none !important;
+}
+
+[class*="border-slate"],
+[class*="border-teal"],
+[class*="border-cyan"],
+[class*="border-amber"],
+[class*="border-rose"] {
+  border-color: rgba(128, 98, 43, 0.30) !important;
+}
+
+[class*="border-b"] {
+  border-bottom-color: rgba(128, 98, 43, 0.30) !important;
+}
+
+[class*="border-t"] {
+  border-top-color: rgba(128, 98, 43, 0.30) !important;
+}
+
+[class*="border-l"] {
+  border-left-color: rgba(128, 98, 43, 0.30) !important;
+}
+
+[class*="border-r"] {
+  border-right-color: rgba(128, 98, 43, 0.30) !important;
+}
+
+/* Replace decorative glass with paper and engraved-rule surfaces. */
+[class*="bg-[#080d13]"],
+[class*="bg-[#06090d]"],
+[class*="bg-[#06090e]"],
+[class*="bg-[#070b10]"],
+[class*="bg-[#05080c]"],
+[class*="bg-[#080d11]"],
+[class*="bg-[#091118]"],
+[class*="bg-[#0a1117]"] {
+  background-color: rgba(247, 241, 223, 0.96) !important;
+}
+
+[class*="bg-slate-900"],
+[class*="bg-slate-800"],
+[class*="bg-slate-700"] {
+  background-color: #eee4c8 !important;
+}
+
+header[class*="relative"],
+aside[class*="bg-"],
+footer {
+  background:
+    linear-gradient(90deg, rgba(247, 241, 223, 0.98), rgba(238, 228, 200, 0.96)) !important;
+}
+
+/* Recorded-forensics editorial layout. */
+
+#voiceguardian-auth-modal {
+  max-width: 520px !important;
+  max-height: calc(100vh - 32px) !important;
+  padding: 42px 48px 34px !important;
+  border: 1px solid #a7823e !important;
+  border-left: 7px solid #b69143 !important;
+  background:
+    linear-gradient(135deg, rgba(255, 252, 242, 0.98), rgba(238, 228, 200, 0.98)) !important;
+  box-shadow: 18px 18px 0 rgba(128, 98, 43, 0.12) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  border-radius: 0 !important;
+}
+
+#voiceguardian-auth-modal::before,
+#voiceguardian-auth-modal::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+
+#voiceguardian-auth-modal::before {
+  left: -8px;
+  top: -8px;
+  border-left: 2px solid #80622b;
+  border-top: 2px solid #80622b;
+}
+
+#voiceguardian-auth-modal::after {
+  right: -8px;
+  bottom: -8px;
+  border-right: 2px solid #80622b;
+  border-bottom: 2px solid #80622b;
+}
+
+#voiceguardian-auth-modal h2 {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: 2.25rem !important;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+
+#voiceguardian-auth-modal [class*="rounded-full"] {
+  border-radius: 0 !important;
+}
+
+#voiceguardian-auth-modal [class*="grid-cols-2"] {
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(128, 98, 43, 0.38) !important;
+  background: transparent !important;
+}
+
+#voiceguardian-auth-modal [class*="grid-cols-2"] button {
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  background: transparent !important;
+  color: var(--doom-muted) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+#voiceguardian-auth-modal [class*="grid-cols-2"] button[class*="bg-slate"] {
+  border-bottom-color: #9a7429 !important;
+  color: var(--doom-ink) !important;
+  background: transparent !important;
+}
+
+#voiceguardian-auth-modal input,
+#voiceguardian-auth-modal select {
+  height: 48px;
+  border-width: 0 0 1px 0 !important;
+  border-bottom: 1px solid rgba(128, 98, 43, 0.42) !important;
+  background: rgba(255, 252, 242, 0.72) !important;
+  border-radius: 0 !important;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+#voiceguardian-auth-modal button[type="submit"] {
+  height: 52px;
+  background: #342919 !important;
+  color: #f7f1df !important;
+  border: 1px solid #342919 !important;
+  box-shadow: none !important;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+#voiceguardian-auth-modal button[type="submit"]:hover {
+  background: #9a7429 !important;
+  border-color: #9a7429 !important;
+  color: #fffaf0 !important;
+}
+
+/* Remove dashboard badge/pill language wherever it appears. */
+[class*="rounded-full"],
+[class*="rounded-2xl"],
+[class*="rounded-xl"],
+[class*="rounded-lg"] {
+  border-radius: 0 !important;
+}
+
+/* Strong archival/forensic panel treatment. */
+main [class*="p-5"][class*="border"],
+aside [class*="p-5"][class*="border"],
+aside [class*="p-3.5"][class*="border"] {
+  border-top-width: 2px !important;
+  background:
+    linear-gradient(135deg, rgba(255, 252, 242, 0.94), rgba(238, 228, 200, 0.82)) !important;
+  box-shadow: none !important;
+}
+
+/* Avoid oversized soft blobs and glow in all app views. */
+div[class*="rounded-full"][class*="blur-"] {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  #voiceguardian-auth-modal {
+    max-width: calc(100vw - 28px) !important;
+    padding: 34px 24px 28px !important;
+    border-left-width: 4px !important;
+  }
+
+  #voiceguardian-auth-modal h2 {
+    font-size: 1.75rem !important;
+  }
+}
+
+/* ============================================================================
+   D.O.O.M. GREEN TACTICAL DASHBOARD THEME
+   Scoped to .doom-dashboard-theme so OAuth (#voiceguardian-auth-modal)
+   and Landing pages remain in the cream/ivory throne palette.
+   ============================================================================ */
+.doom-dashboard-theme {
+  --doom-bg-deep: #040d08;
+  --doom-bg-panel: #081a10;
+  --doom-bg-elevated: #0d2618;
+  --doom-emerald: #10b981;
+  --doom-emerald-bright: #34d399;
+  --doom-emerald-dim: #059669;
+  --doom-text-primary: #ecfdf5;
+  --doom-text-secondary: #a7f3d0;
+  --doom-text-muted: #6b9e84;
+  background-color: var(--doom-bg-deep) !important;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(5, 150, 105, 0.07) 0%, transparent 45%) !important;
+  color: var(--doom-text-primary) !important;
+}
+
+.doom-dashboard-theme [class*="bg-[#080d11]"],
+.doom-dashboard-theme [class*="bg-[#060a0e]"],
+.doom-dashboard-theme [class*="bg-[#05090d]"],
+.doom-dashboard-theme [class*="bg-[#060a0f]"],
+.doom-dashboard-theme [class*="bg-[#091117]"],
+.doom-dashboard-theme [class*="bg-[#0a1117]"],
+.doom-dashboard-theme [class*="bg-[#0d161d]"],
+.doom-dashboard-theme [class*="bg-[#0d161e]"],
+.doom-dashboard-theme [class*="bg-slate-950"],
+.doom-dashboard-theme [class*="bg-slate-900"],
+.doom-dashboard-theme [class*="bg-slate-800"] {
+  background-color: var(--doom-bg-panel) !important;
+}
+
+.doom-dashboard-theme [class*="bg-[#0f2429]"],
+.doom-dashboard-theme [class*="bg-[#15343c]"],
+.doom-dashboard-theme [class*="bg-[#0d1c24]"],
+.doom-dashboard-theme [class*="bg-[#142935]"],
+.doom-dashboard-theme [class*="bg-[#17140e]"],
+.doom-dashboard-theme [class*="bg-[#221c11]"] {
+  background-color: var(--doom-bg-elevated) !important;
+}
+
+.doom-dashboard-theme [class*="bg-teal-"],
+.doom-dashboard-theme [class*="bg-cyan-"],
+.doom-dashboard-theme [class*="bg-emerald-"] {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+.doom-dashboard-theme [class*="border-slate-"],
+.doom-dashboard-theme [class*="border-teal-"],
+.doom-dashboard-theme [class*="border-cyan-"],
+.doom-dashboard-theme [class*="border-emerald-"] {
+  border-color: rgba(16, 185, 129, 0.24) !important;
+}
+
+.doom-dashboard-theme [class*="text-white"],
+.doom-dashboard-theme [class*="text-slate-100"],
+.doom-dashboard-theme [class*="text-slate-200"],
+.doom-dashboard-theme [class*="text-slate-300"] {
+  color: var(--doom-text-primary) !important;
+}
+
+.doom-dashboard-theme [class*="text-slate-400"],
+.doom-dashboard-theme [class*="text-slate-500"],
+.doom-dashboard-theme [class*="text-slate-600"] {
+  color: var(--doom-text-muted) !important;
+}
+
+.doom-dashboard-theme [class*="text-teal-"],
+.doom-dashboard-theme [class*="text-cyan-"],
+.doom-dashboard-theme [class*="text-emerald-"],
+.doom-dashboard-theme [class*="text-[#2dd4bf]"],
+.doom-dashboard-theme [class*="text-[#22d3ee]"] {
+  color: var(--doom-emerald-bright) !important;
+}
+
+.doom-dashboard-theme [class*="from-teal-"],
+.doom-dashboard-theme [class*="to-cyan-"],
+.doom-dashboard-theme [class*="from-cyan-"],
+.doom-dashboard-theme [class*="to-teal-"] {
+  --tw-gradient-from: #10b981 var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: #059669 var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+/* Restore modern rounded geometry inside the Doom Dashboard */
+.doom-dashboard-theme [class*="rounded-full"] {
+  border-radius: 9999px !important;
+}
+.doom-dashboard-theme [class*="rounded-2xl"] {
+  border-radius: 1rem !important;
+}
+.doom-dashboard-theme [class*="rounded-xl"] {
+  border-radius: 0.75rem !important;
+}
+.doom-dashboard-theme [class*="rounded-lg"] {
+  border-radius: 0.5rem !important;
+}
+
+/* Sleek Doctor Doom tactical glass panels */
+.doom-dashboard-theme main [class*="p-5"][class*="border"],
+.doom-dashboard-theme aside [class*="p-5"][class*="border"],
+.doom-dashboard-theme aside [class*="p-3.5"][class*="border"] {
+  border-top: 2px solid rgba(52, 211, 153, 0.38) !important;
+  background: linear-gradient(145deg, rgba(10, 29, 18, 0.92), rgba(5, 16, 10, 0.96)) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(52, 211, 153, 0.08) !important;
+  backdrop-filter: blur(12px);
+}
+
+/* Header bar inside Doom Dashboard */
+.doom-dashboard-theme header {
+  background: rgba(4, 13, 8, 0.85) !important;
+  border-bottom: 1px solid rgba(16, 185, 129, 0.22) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* Custom emerald scrollbar */
+.doom-dashboard-theme ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.doom-dashboard-theme ::-webkit-scrollbar-track {
+  background: #040d08;
+}
+.doom-dashboard-theme ::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.35);
+  border-radius: 9999px;
+}
+.doom-dashboard-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 211, 153, 0.6);
+}
+
