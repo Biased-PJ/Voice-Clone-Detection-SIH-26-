@@ -221,7 +221,7 @@ export const CallIntelligencePage: React.FC<CallIntelligencePageProps> = ({
   const isSafe = record.classification === 'Safe';
 
   return (
-    <div className="min-h-screen bg-[#060a0e] text-slate-100 flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative overflow-x-hidden selection:bg-teal-500/30 selection:text-teal-200">
+    <div className="doom-dashboard-theme min-h-screen bg-[#040d08] text-emerald-50 flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
       <PageBackground variant="call-intel" />
 
       <div

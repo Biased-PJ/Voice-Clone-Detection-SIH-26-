@@ -1147,10 +1147,33 @@ function setAnimatingScrollbar(hidden) {
 }
 
 function setHudMode(mode) {
-  const showReplay = mode === 'replay';
-  replayBtn.classList.toggle('is-hidden', !showReplay);
-  skipIntroBtn.classList.toggle('is-hidden', showReplay);
+  // Never show Replay Intro once D.O.O.M. hero screen is reached
+  replayBtn.classList.add('is-hidden');
+  skipIntroBtn.classList.toggle('is-hidden', mode === 'replay');
 }
+
+const INTRO_SEEN_KEY = 'doom_intro_seen';
+let heroLocked = false;
+let heroLockY = 0;
+
+function lockDoomHeroMode() {
+  if (heroLocked) return;
+  heroLocked = true;
+  heroLockY = getMaxScroll();
+  try {
+    sessionStorage.setItem(INTRO_SEEN_KEY, 'true');
+  } catch {
+    // Ignore storage errors
+  }
+  setAnimatingScrollbar(false);
+  setHudMode('replay');
+}
+
+lenis.on('scroll', ({ scroll }) => {
+  if (heroLocked && scroll < heroLockY - 1) {
+    lenis.scrollTo(heroLockY, { immediate: true, force: true });
+  }
+});
 
 function stopAutoIntro({ pauseAudio = false } = {}) {
   if (!autoIntro.active) return;
@@ -1456,6 +1479,7 @@ function skipToEnd() {
   throneNavEl.classList.add('is-visible');
   battleworldCtaEl.classList.add('is-visible');
   throneStageEl.classList.add('is-interactive');
+  lockDoomHeroMode();
 }
 
 function unlockAudioOnGesture() {
@@ -1514,6 +1538,26 @@ if (gauntletEnterBtn) {
   });
 }
 
+const footerThemeToggleBtn = document.getElementById('footer-theme-toggle');
+const applyDoomTheme = (theme) => {
+  if (theme === 'doom-dark') {
+    document.documentElement.setAttribute('data-theme', 'doom-dark');
+    if (footerThemeToggleBtn) footerThemeToggleBtn.textContent = 'Cream Mode';
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    if (footerThemeToggleBtn) footerThemeToggleBtn.textContent = 'Doom Dark';
+  }
+};
+applyDoomTheme(localStorage.getItem('doom_theme') || 'cream');
+if (footerThemeToggleBtn) {
+  footerThemeToggleBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const next = document.documentElement.getAttribute('data-theme') === 'doom-dark' ? 'cream' : 'doom-dark';
+    localStorage.setItem('doom_theme', next);
+    applyDoomTheme(next);
+  });
+}
+
 footerNavBtns.forEach((btn) => {
   btn.addEventListener('click', (event) => {
     event.stopPropagation();
@@ -1522,6 +1566,8 @@ footerNavBtns.forEach((btn) => {
       lenis.scrollTo(0, { duration: 1.2 });
     } else if (target === 'features') {
       lenis.scrollTo('#gauntlet-features', { duration: 1.0 });
+    } else if (target === 'about') {
+      window.location.assign('/about.html');
     } else if (target === 'dashboard') {
       window.location.assign(`${getFrontendBaseUrl()}/dashboard`);
     } else if (target === 'login') {
@@ -1539,7 +1585,7 @@ throneNavBtns.forEach((btn) => {
     } else if (section === 'login') {
       window.location.assign(`${getFrontendBaseUrl()}/oauth`);
     } else if (section === 'about') {
-      lenis.scrollTo('#gauntlet-features', { duration: 1.1 });
+      window.location.assign('/about.html');
     }
   });
 });
@@ -1663,8 +1709,7 @@ function animate() {
         // Stop autoscrolling once throne.jpg covers the whole screen at its bottom edge
         setScrollProgressImmediate(1);
         autoIntro.active = false;
-        setAnimatingScrollbar(false);
-        setHudMode('replay');
+        lockDoomHeroMode();
       }
     }
   }
@@ -1780,6 +1825,124 @@ function loadThroneImage(url) {
   });
 }
 
+function initGauntletShowcase(sourceScene) {
+  const showcaseCanvas = document.getElementById('gauntlet-showcase-canvas');
+  if (!showcaseCanvas) return;
+
+  const showcaseScene = new THREE.Scene();
+  if (scene.environment) {
+    showcaseScene.environment = scene.environment;
+  }
+
+  const rect = showcaseCanvas.getBoundingClientRect();
+  const width = Math.max(rect.width || 360, 1);
+  const height = Math.max(rect.height || 440, 1);
+
+  const showcaseCamera = new THREE.PerspectiveCamera(36, width / height, 0.1, 50);
+  showcaseCamera.position.set(0, 0.15, 4.4);
+
+  const showcaseRenderer = new THREE.WebGLRenderer({
+    canvas: showcaseCanvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'high-performance',
+  });
+  showcaseRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  showcaseRenderer.setSize(width, height, false);
+  showcaseRenderer.outputColorSpace = THREE.SRGBColorSpace;
+  showcaseRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+  showcaseRenderer.toneMappingExposure = 1.95;
+
+  const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444455, 1.8);
+  showcaseScene.add(hemiLight);
+
+  const ambientLight = new THREE.AmbientLight(0xffffff, 2.2);
+  showcaseScene.add(ambientLight);
+
+  const keyLight = new THREE.DirectionalLight(0xfff5e0, 3.2);
+  keyLight.position.set(2.8, 3.6, 5.2);
+  showcaseScene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xffffff, 2.4);
+  fillLight.position.set(-3.2, 1.5, 4.5);
+  showcaseScene.add(fillLight);
+
+  const rimLight = new THREE.PointLight(0xffffff, 2.8, 18);
+  rimLight.position.set(0, 2.2, 3.5);
+  showcaseScene.add(rimLight);
+
+  const modelClone = sourceScene.clone(true);
+  const pivot = new THREE.Group();
+  pivot.add(modelClone);
+  showcaseScene.add(pivot);
+
+  let targetRotY = -0.35;
+  let targetRotX = 0.12;
+  let isDragging = false;
+  let lastPointerX = 0;
+  let lastPointerY = 0;
+
+  showcaseCanvas.addEventListener('pointerdown', (e) => {
+    isDragging = true;
+    lastPointerX = e.clientX;
+    lastPointerY = e.clientY;
+    showcaseCanvas.setPointerCapture(e.pointerId);
+  });
+
+  showcaseCanvas.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - lastPointerX;
+    const dy = e.clientY - lastPointerY;
+    lastPointerX = e.clientX;
+    lastPointerY = e.clientY;
+    targetRotY += dx * 0.012;
+    targetRotX = Math.max(-0.55, Math.min(0.55, targetRotX + dy * 0.008));
+  });
+
+  const endDrag = () => {
+    isDragging = false;
+  };
+  showcaseCanvas.addEventListener('pointerup', endDrag);
+  showcaseCanvas.addEventListener('pointercancel', endDrag);
+
+  const cards = Array.from(document.querySelectorAll('.stone-callout[data-gem-color]'));
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', () => {
+      const hex = card.getAttribute('data-gem-color');
+      if (hex) rimLight.color.set(hex);
+      rimLight.intensity = 3.8;
+    });
+    card.addEventListener('mouseleave', () => {
+      rimLight.color.set(0xd4af37);
+      rimLight.intensity = 2.2;
+    });
+  });
+
+  const resizeObserver = new ResizeObserver(() => {
+    const r = showcaseCanvas.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      showcaseCamera.aspect = r.width / r.height;
+      showcaseCamera.updateProjectionMatrix();
+      showcaseRenderer.setSize(r.width, r.height, false);
+    }
+  });
+  resizeObserver.observe(showcaseCanvas);
+
+  const showcaseClock = new THREE.Clock();
+  function renderShowcase() {
+    requestAnimationFrame(renderShowcase);
+    const t = showcaseClock.getElapsedTime();
+    if (!isDragging) {
+      targetRotY += 0.0045;
+    }
+    pivot.rotation.y += (targetRotY - pivot.rotation.y) * 0.08;
+    pivot.rotation.x += (targetRotX - pivot.rotation.x) * 0.08;
+    pivot.position.y = Math.sin(t * 1.4) * 0.08;
+    showcaseRenderer.render(showcaseScene, showcaseCamera);
+  }
+  renderShowcase();
+}
+
 Promise.all([
   loadGLTF(heroModelUrl, 'hero'),
   loadGLTF(gauntletModelUrl, 'gauntlet'),
@@ -1788,19 +1951,29 @@ Promise.all([
   .then(([heroGltf, gauntletGltf]) => {
     normalizeHeroModel(heroGltf.scene);
     normalizeGauntletModel(gauntletGltf.scene);
+    initGauntletShowcase(gauntletGltf.scene);
 
     buildScrollTimeline();
     ScrollTrigger.refresh();
     lenis.resize();
-    setScrollProgressImmediate(0);
+
+    const skipIntroParam = new URLSearchParams(window.location.search).get('skipIntro') === '1';
 
     loaderBarEl.style.width = '100%';
     loaderPercentEl.textContent = '100%';
 
-    requestAnimationFrame(() => {
-      loaderEl.classList.add('is-hidden');
-      startAutoIntro({ restart: true });
-    });
+    if (skipIntroParam) {
+      skipToEnd();
+      requestAnimationFrame(() => {
+        loaderEl.classList.add('is-hidden');
+      });
+    } else {
+      setScrollProgressImmediate(0);
+      requestAnimationFrame(() => {
+        loaderEl.classList.add('is-hidden');
+        startAutoIntro({ restart: true });
+      });
+    }
   })
   .catch((error) => {
     console.error('Failed to load 3D assets:', error);

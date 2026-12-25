@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>About Us — Ravers | D.O.O.M.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --doom-ivory: #f7f1df;
+      --doom-cream: #eee4c8;
+      --doom-gold: #c7a24b;
+      --doom-gold-deep: #9a7429;
+      --doom-ink: #342919;
+      --doom-muted: #6b5c41;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(199, 162, 75, .12), transparent 35%),
+        var(--doom-ivory);
+      color: var(--doom-ink);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAVIGATION */
+
+    .about-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247, 241, 223, .94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(154, 116, 41, .28);
+      padding: 1.1rem 6%;
+    }
+
+    .about-nav__inner {
+      max-width: 1250px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .about-nav__brand {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: .2em;
+      color: var(--doom-gold-deep);
+      text-decoration: none;
+    }
+
+    .about-nav__links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .about-nav__link {
+      text-decoration: none;
+      color: var(--doom-ink);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: .25s;
+    }
+
+    .about-nav__link:hover,
+    .about-nav__link.is-active {
+      color: var(--doom-gold-deep);
+    }
+
+    /* HERO */
+
+    .hero {
+      max-width: 1250px;
+      margin: auto;
+      padding: 105px 6% 85px;
+      position: relative;
+    }
+
+    .hero-label {
+      color: var(--doom-gold-deep);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -.035em;
+      color: var(--doom-ink);
+    }
+
+    .hero h1 span {
+      color: var(--doom-gold);
+    }
+
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 40px;
+      gap: 30px;
+    }
+
+    .hero-description {
+      max-width: 520px;
+      color: var(--doom-muted);
+      line-height: 1.9;
+      font-size: .95rem;
+    }
+
+    .hero-index {
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--doom-gold-deep);
+      letter-spacing: .16em;
+      white-space: nowrap;
+    }
+
+    /* GOLD DIVIDER */
+
+    .gold-line {
+      height: 1px;
+      background: linear-gradient(to right,
+          transparent,
+          var(--doom-gold),
+          transparent);
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    /* GROUP PHOTO */
+
+    .group-section {
+      max-width: 1250px;
+      margin: auto;
+      padding: 85px 6% 115px;
+    }
+
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 35px;
+      gap: 20px;
+    }
+
+    .section-label {
+      color: var(--doom-gold-deep);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .27em;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .section-note {
+      color: var(--doom-muted);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .group-photo {
+      width: 100%;
+      height: clamp(300px, 48vw, 560px);
+      position: relative;
+      overflow: hidden;
+      padding: 4px;
+      background: linear-gradient(135deg,
+          #7a5a18 0%,
+          #f5dc84 22%,
+          #c7a24b 45%,
+          #fff2be 65%,
+          #9a7429 85%,
+          #f5dc84 100%);
+      box-shadow:
+        0 0 28px rgba(212, 175, 55, 0.42),
+        0 24px 48px -22px rgba(52, 41, 25, 0.35),
+        inset 0 0 0 1px rgba(255, 250, 224, 0.85);
+    }
+
+    .group-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .group-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background:
+        radial-gradient(circle, rgba(199, 162, 75, .22), transparent 65%),
+        var(--doom-cream);
+    }
+
+    .group-placeholder strong {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3rem, 9vw, 7rem);
+      letter-spacing: .2em;
+      color: var(--doom-gold-deep);
+    }
+
+    .group-placeholder small {
+      font-size: .65rem;
+      letter-spacing: .25em;
+      color: var(--doom-muted);
+      margin-top: 15px;
+    }
+
+    .group-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(154, 116, 41, .35);
+    }
+
+    .group-caption h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      letter-spacing: .15em;
+    }
+
+    .group-caption span {
+      font-size: .7rem;
+      letter-spacing: .15em;
+      color: var(--doom-muted);
+    }
+
+    /* TEAM SECTION */
+
+    .team-section {
+      background: linear-gradient(180deg,
+          rgba(238, 228, 200, .35),
+          rgba(247, 241, 223, .7));
+      padding: 100px 6% 120px;
+    }
+
+    .team-inner {
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .team-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 70px;
+      gap: 25px;
+    }
+
+    .team-heading h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.1;
+    }
+
+    .team-heading h2 span {
+      color: var(--doom-gold);
+    }
+
+    .team-heading p {
+      max-width: 340px;
+      font-size: .9rem;
+      line-height: 1.8;
+      color: var(--doom-muted);
+    }
+
+    /* ASYMMETRIC MEMBERS */
+
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 85px 35px;
+    }
+
+    .member {
+      position: relative;
+      grid-column: span 5;
+    }
+
+    .member:nth-child(2) {
+      grid-column: 8 / span 5;
+      margin-top: 115px;
+    }
+
+    .member:nth-child(3) {
+      grid-column: 2 / span 5;
+      margin-top: -35px;
+    }
+
+    .member:nth-child(4) {
+      grid-column: 8 / span 5;
+      margin-top: 80px;
+    }
+
+    .member-image {
+      width: 100%;
+      aspect-ratio: 4 / 4.6;
+      overflow: hidden;
+      position: relative;
+      padding: 4px;
+      background: linear-gradient(135deg,
+          #7a5a18 0%,
+          #f5dc84 25%,
+          #c7a24b 50%,
+          #fff2be 70%,
+          #9a7429 100%);
+      box-shadow:
+        0 0 22px rgba(212, 175, 55, 0.32),
+        inset 0 0 0 1px rgba(255, 250, 224, 0.78);
+    }
+
+    .member-image img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .member:hover .member-image img {
+      transform: scale(1.045);
+    }
+
+    .member-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 50% 40%, rgba(199, 162, 75, .25), transparent 65%),
+        var(--doom-cream);
+    }
+
+    .member-placeholder strong {
+      font-family: 'Cinzel', serif;
+      font-size: 6rem;
+      color: rgba(154, 116, 41, .65);
+    }
+
+    .member-placeholder small {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      color: var(--doom-muted);
+    }
+
+    .member-info {
+      display: grid;
+      grid-template-columns: 65px 1fr;
+      padding-top: 25px;
+      gap: 15px;
+    }
+
+    .member-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--doom-gold);
+      line-height: 1;
+    }
+
+    .member-details h3 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 2.5vw, 2rem);
+      font-weight: 900;
+      color: var(--doom-ink);
+    }
+
+    .member-role {
+      margin-top: 8px;
+      color: var(--doom-gold-deep);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .member-bio {
+      margin-top: 14px;
+      max-width: 350px;
+      font-size: .85rem;
+      color: var(--doom-muted);
+      line-height: 1.8;
+    }
+
+    /* ENDING */
+
+    .ending {
+      padding: 115px 6%;
+      text-align: center;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .ending p {
+      color: var(--doom-gold-deep);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .3em;
+      margin-bottom: 25px;
+    }
+
+    .ending h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      line-height: 1.2;
+    }
+
+    .ending h2 span {
+      color: var(--doom-gold);
+      font-style: italic;
+    }
+
+    /* FOOTER */
+
+    .about-footer {
+      background: var(--doom-cream);
+      border-top: 1px solid rgba(154, 116, 41, .32);
+      padding: 35px 6%;
+      text-align: center;
+      font-size: .78rem;
+      color: var(--doom-muted);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 750px) {
+      .about-nav__inner {
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .about-nav__links {
+        gap: 17px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .about-nav__link {
+        font-size: .63rem;
+      }
+
+      .hero {
+        padding-top: 85px;
+      }
+
+      .hero-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .section-top,
+      .team-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .members-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 55px 20px;
+      }
+
+      .member:nth-child(n) {
+        grid-column: auto;
+        margin-top: 0;
+      }
+
+      .member:nth-child(even) {
+        margin-top: 65px;
+      }
+
+      .member-info {
+        grid-template-columns: 38px 1fr;
+        gap: 8px;
+      }
+
+      .member-number {
+        font-size: 1.7rem;
+      }
+
+      .member-details h3 {
+        font-size: 1.2rem;
+      }
+
+      .member-role {
+        font-size: .58rem;
+      }
+    }
+
+    @media(max-width: 440px) {
+      .members-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .member:nth-child(n) {
+        margin-top: 0;
+      }
+
+      .member:nth-child(even) {
+        margin-left: 25px;
+      }
+
+      .member-image {
+        aspect-ratio: 4 / 4.3;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="about-nav">
+    <div class="about-nav__inner">
+      <a href="/" class="about-nav__brand">D.O.O.M.</a>
+
+      <nav class="about-nav__links">
+        <a href="/" class="about-nav__link">Home</a>
+        <a href="/about.html" class="about-nav__link is-active">About Us</a>
+        <a href="/app/dashboard" class="about-nav__link">Dashboard</a>
+        <a href="/app/oauth" class="about-nav__link">Log In</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="hero-label">THE ARCHITECTS BEHIND D.O.O.M.</div>
+
+      <h1>
+        Meet the<br>
+        <span>Ravers.</span>
+      </h1>
+
+      <div class="hero-bottom">
+        <p class="hero-description">
+          Four minds. One mission. We are the people building
+          real-time voice clone detection and conversational
+          scam defense to make digital communication safer.
+        </p>
+
+        <div class="hero-index">
+          TEAM RAVERS &nbsp; / &nbsp;
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-line"></div>
+
+    <!-- GROUP PHOTO -->
+
+    <section class="group-section">
+      <div class="section-top">
+        <div>
+          <div class="section-label">01 / THE COLLECTIVE</div>
+          <h2 class="section-title">United by a<br>common purpose.</h2>
+        </div>
+
+        <div class="section-note">FOUR MINDS. ONE VISION.</div>
+      </div>
+
+      <div class="group-photo">
+        <img src="/grp.jpeg" alt="Team Ravers">
+
+
+        <div class="group-placeholder">
+          <strong>RAVERS</strong>
+          <small>TEAM PHOTOGRAPH</small>
+        </div>
+      </div>
+
+      <div class="group-caption">
+        <h2>Ravers</h2>
+        <span>THE PEOPLE BEHIND THE PROTOCOL</span>
+      </div>
+    </section>
+
+    <div class="gold-line"></div>
+
+    <!-- TEAM MEMBERS -->
+
+    <section class="team-section">
+      <div class="team-inner">
+
+        <div class="team-heading">
+          <div>
+            <div class="section-label">02 / THE INDIVIDUALS</div>
+            <h2>Meet the <span>Ravers.</span></h2>
+          </div>
+
+          <p>
+            Different strengths, different perspectives,
+            and a shared ambition to build technology
+            that protects people.
+          </p>
+        </div>
+
+        <div class="members-grid">
+
+          <article class="member">
+            <div class="member-image">
+              <img src="/raver-1.jpg" alt="Raver 1">
+              <div class="member-placeholder">
+                <strong>I</strong>
+                <small>Raver 001</small>
+              </div>
+            </div>
+
+            <div class="member-info">
+              <div class="member-number">01</div>
+              <div class="member-details">
+                <h3>Sparsh</h3>
+                <p class="member-role">Frontend Developer</p>
+                <p class="member-bio">
+                  Add a short introduction describing this
+                  member's expertise and contribution.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="member-image">
+              <img src="/raver-2.jpg.jpeg" alt="Raver 2">
+              <div class="member-placeholder">
+                <strong>II</strong>
+                <small>Raver 002</small>
+              </div>
+            </div>
+
+            <div class="member-info">
+              <div class="member-number">02</div>
+              <div class="member-details">
+                <h3>Tushar</h3>
+                <p class="member-role">Backend Developer</p>
+                <p class="member-bio">
+                  Add a short introduction describing this
+                  member's expertise and contribution.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="member-image">
+              <img src="/raver-3.jpg" alt="Raver 3">
+              <div class="member-placeholder">
+                <strong>III</strong>
+                <small>Raver 003</small>
+              </div>
+            </div>
+
+            <div class="member-info">
+              <div class="member-number">03</div>
+              <div class="member-details">
+                <h3>Harsh</h3>
+                <p class="member-role">ML Engineer</p>
+                <p class="member-bio">
+                  Add a short introduction describing this
+                  member's expertise and contribution.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="member">
+            <div class="member-image">
+              <img src="/raver-4.jpg" alt="Raver 4">
+              <div class="member-placeholder">
+                <strong>IV</strong>
+                <small>Raver 004</small>
+              </div>
+            </div>
+
+            <div class="member-info">
+              <div class="member-number">04</div>
+              <div class="member-details">
+                <h3>Parth</h3>
+                <p class="member-role">Fullstack Developer</p>
+                <p class="member-bio">
+                  Add a short introduction describing this
+                  member's expertise and contribution.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+
+    <!-- <section class="ending">
+      <p>03 / OUR MISSION</p>
+
+      <h2>
+        Every voice deserves<br>
+        <span>to be trusted.</span>
+      </h2>
+    </section> -->
+
+  </main>
+
+  <footer class="about-footer">
+    &copy; 2027 D.O.O.M. &bull; Team Ravers &bull;
+    <button type="button" id="doom-theme-toggle"
+      style="margin-left:1rem;padding:0.35rem 0.9rem;border-radius:999px;border:1px solid rgba(154,116,41,0.45);background:rgba(154,116,41,0.14);color:inherit;font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer;">Doom
+      Dark</button>
+  </footer>
+
+  <style>
+    html[data-theme="doom-dark"] body {
+      --doom-ivory: #040d08;
+      --doom-cream: #081a10;
+      --doom-ink: #ecfdf5;
+      --doom-muted: #7cb396;
+      background: #040d08;
+      color: #ecfdf5;
+    }
+
+    html[data-theme="doom-dark"] .about-nav {
+      background: rgba(4, 13, 8, 0.9);
+      border-bottom-color: rgba(16, 185, 129, 0.28);
+    }
+
+    html[data-theme="doom-dark"] .about-nav__brand,
+    html[data-theme="doom-dark"] .section-label,
+    html[data-theme="doom-dark"] .about-nav__link:hover,
+    html[data-theme="doom-dark"] .about-nav__link.is-active {
+      color: #34d399;
+    }
+
+    html[data-theme="doom-dark"] .about-nav__link {
+      color: #ecfdf5;
+    }
+
+    html[data-theme="doom-dark"] .team-section {
+      background: linear-gradient(180deg, rgba(8, 26, 16, 0.65), rgba(4, 13, 8, 0.95));
+    }
+
+    html[data-theme="doom-dark"] .group-placeholder,
+    html[data-theme="doom-dark"] .member-placeholder {
+      background: #081a10;
+      color: #7cb396;
+    }
+
+    html[data-theme="doom-dark"] .group-placeholder strong,
+    html[data-theme="doom-dark"] .member-placeholder strong {
+      color: #34d399;
+    }
+
+    html[data-theme="doom-dark"] .about-footer {
+      background: #05120b;
+      border-top-color: rgba(16, 185, 129, 0.26);
+      color: #7cb396;
+    }
+  </style>
+
+  <script>
+    (function () {
+      const key = 'doom_theme';
+      const btn = document.getElementById('doom-theme-toggle');
+      function apply(theme) {
+        if (theme === 'doom-dark') {
+          document.documentElement.setAttribute('data-theme', 'doom-dark');
+          if (btn) btn.textContent = 'Cream Mode';
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          if (btn) btn.textContent = 'Doom Dark';
+        }
+      }
+      apply(localStorage.getItem(key) || 'cream');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const next = document.documentElement.getAttribute('data-theme') === 'doom-dark' ? 'cream' : 'doom-dark';
+          localStorage.setItem(key, next);
+          apply(next);
+        });
+      }
+    })();
+  </script>
+
+</body>
+
+</html>
