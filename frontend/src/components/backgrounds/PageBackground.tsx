@@ -83,36 +83,36 @@ const LiveBg: React.FC = () => (
 );
 
 const RecordedBg: React.FC = () => (
-  <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#08060d]">
+  <div aria-hidden="true" className="rf-recorded-bg pointer-events-none fixed inset-0 z-0 overflow-hidden">
     <div
       aria-hidden="true"
-      className="absolute top-1/4 -left-20 w-[520px] h-[520px] rounded-full bg-violet-500/[0.08] blur-[130px]"
+      className="absolute top-1/4 -left-20 w-[520px] h-[520px] rounded-full bg-[#c7a24b]/[0.16] blur-[130px]"
       style={{ animation: 'pb-drift 14s ease-in-out infinite' }}
     />
     <div
       aria-hidden="true"
-      className="absolute bottom-0 right-0 w-[460px] h-[460px] rounded-full bg-fuchsia-500/[0.07] blur-[130px]"
+      className="absolute bottom-0 right-0 w-[460px] h-[460px] rounded-full bg-[#a78b4d]/[0.14] blur-[130px]"
       style={{ animation: 'pb-drift 18s ease-in-out infinite reverse' }}
     />
     <svg
       viewBox="0 0 1600 400"
       preserveAspectRatio="none"
-      className="absolute inset-x-0 bottom-0 w-[130%] h-1/2 opacity-30"
+      className="absolute inset-x-0 bottom-0 w-[130%] h-1/2 opacity-70"
       style={{ animation: 'pb-ribbon 22s ease-in-out infinite alternate' }}
     >
       <path
         d="M0,200 Q100,120 200,200 T400,200 T600,200 T800,200 T1000,200 T1200,200 T1400,200 T1600,200"
         fill="none"
-        stroke="#c084fc"
+        stroke="#8b6928"
         strokeWidth="2"
-        strokeOpacity="0.5"
+        strokeOpacity="0.65"
       />
       <path
         d="M0,240 Q100,300 200,240 T400,240 T600,240 T800,240 T1000,240 T1200,240 T1400,240 T1600,240"
         fill="none"
-        stroke="#e879f9"
+        stroke="#b18a3c"
         strokeWidth="1.5"
-        strokeOpacity="0.35"
+        strokeOpacity="0.55"
       />
     </svg>
   </div>

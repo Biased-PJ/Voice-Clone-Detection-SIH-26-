@@ -339,8 +339,46 @@ export const RecordedAnalysisPage: React.FC<RecordedAnalysisPageProps> = ({
     generatePdfReport(dummyResult);
   };
 
+  const [isDoomDark, setIsDoomDark] = useState<boolean>(() => {
+    try {
+      const savedMode = localStorage.getItem('doom_theme') || 'cream';
+      if (savedMode === 'doom-dark') {
+        document.documentElement.setAttribute('data-theme', 'doom-dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      return savedMode === 'doom-dark';
+    } catch {
+      return true;
+    }
+  });
+
+  const toggleDoomTheme = () => {
+    setIsDoomDark((prev) => {
+      const next = !prev;
+      const mode = next ? 'doom-dark' : 'cream';
+      try {
+        localStorage.setItem('doom_theme', mode);
+      } catch {
+        // Ignore storage errors
+      }
+      if (next) {
+        document.documentElement.setAttribute('data-theme', 'doom-dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+      return next;
+    });
+  };
+
   return (
-    <div className="doom-dashboard-theme min-h-screen bg-[#040d08] text-emerald-50 flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div
+      className={`rf-shell ${
+        isDoomDark
+          ? 'doom-dashboard-theme bg-[#040c07] text-emerald-50 selection:bg-emerald-500/30 selection:text-emerald-200'
+          : 'doom-cream-theme bg-[#f6efe0] text-[#2b2113] selection:bg-[#c7a24b]/30 selection:text-[#2b2113]'
+      } min-h-screen flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative overflow-x-hidden transition-colors duration-300`}
+    >
       <PageBackground variant="recorded" />
 
       {uploadStatus && (
@@ -428,13 +466,27 @@ export const RecordedAnalysisPage: React.FC<RecordedAnalysisPageProps> = ({
             <FileAudio className="w-4 h-4 text-teal-400" />
             <div>
               <span className="text-sm font-bold text-white font-['Space_Grotesk'] tracking-wide">
-                Recorded Audio Forensics
+                Recorded audio analysis
               </span>
             </div>
           </div>
         </div>
 
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleDoomTheme}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-[11px] font-mono font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer hover:scale-[1.03] active:scale-[0.97]"
+            style={{
+              borderColor: isDoomDark ? 'rgba(52, 211, 153, 0.45)' : 'rgba(154, 116, 41, 0.45)',
+              backgroundColor: isDoomDark ? 'rgba(16, 185, 129, 0.14)' : 'rgba(199, 162, 75, 0.16)',
+              color: isDoomDark ? '#34d399' : '#8b6928',
+            }}
+            title="Switch between Doom Green Dark Mode and Cream Mode"
+          >
+            {isDoomDark ? 'Cream Mode' : 'Doom Dark'}
+          </button>
+
           <input
             ref={fileInputRef}
             type="file"
@@ -475,7 +527,7 @@ export const RecordedAnalysisPage: React.FC<RecordedAnalysisPageProps> = ({
 
       <div className="relative z-10 border-b border-slate-800/50 bg-[#06090d]/60 px-4 sm:px-8 py-2 flex items-center justify-between gap-3 overflow-x-auto">
         <span className="text-[11px] font-mono text-slate-400 uppercase shrink-0">
-          Optional sample recordings:
+          Try a recording
         </span>
         <div className="flex items-center gap-2 overflow-x-auto">
           {SAMPLE_RECORDINGS.map((sample) => {
@@ -516,10 +568,10 @@ export const RecordedAnalysisPage: React.FC<RecordedAnalysisPageProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-bold font-['Space_Grotesk'] text-white">
-                Drop audio file here or click to browse
+                Add a recording to begin
               </h3>
               <p className="text-xs text-slate-400 font-mono mt-0.5">
-                Supports WAV, MP3, M4A, FLAC, OGG up to 50MB for acoustic & semantic extraction
+                WAV, MP3, M4A, FLAC or OGG · up to 50 MB
               </p>
             </div>
           </div>
@@ -545,7 +597,7 @@ export const RecordedAnalysisPage: React.FC<RecordedAnalysisPageProps> = ({
               <div className="flex items-center justify-between pb-2 border-b border-slate-800/70">
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
-                    Score 1 of 2
+                    Voice analysis
                   </span>
                 </div>
                 <span
@@ -602,7 +654,7 @@ export const RecordedAnalysisPage: React.FC<RecordedAnalysisPageProps> = ({
               <div className="flex items-center justify-between pb-2 border-b border-slate-800/70">
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
-                    Score 2 of 2
+                    Intent analysis
                   </span>
                 </div>
                 <span

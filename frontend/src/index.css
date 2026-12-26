@@ -535,3 +535,350 @@ html[data-theme="doom-dark"] #voiceguardian-auth-modal button[type="submit"]:hov
   border-color: #34d399 !important;
 }
 
+/* Smooth entrance & hover polish for both Doom Dark and Cream forensic dashboards */
+@keyframes doomFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.doom-dashboard-theme main,
+.doom-cream-theme main {
+  animation: doomFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.doom-dashboard-theme main [class*="p-5"][class*="border"],
+.doom-cream-theme main [class*="p-5"][class*="border"] {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.doom-dashboard-theme main [class*="p-5"][class*="border"]:hover {
+  transform: translateY(-2px);
+  border-color: rgba(52, 211, 153, 0.45) !important;
+  box-shadow: 0 16px 34px -12px rgba(16, 185, 129, 0.22) !important;
+}
+
+.doom-cream-theme main [class*="p-5"][class*="border"]:hover {
+  transform: translateY(-2px);
+  border-color: rgba(154, 116, 41, 0.5) !important;
+  box-shadow: 0 16px 30px -14px rgba(52, 41, 25, 0.22) !important;
+}
+
+.doom-cream-theme [class*="rounded-2xl"] {
+  border-radius: 1rem !important;
+}
+.doom-cream-theme [class*="rounded-xl"] {
+  border-radius: 0.75rem !important;
+}
+.doom-cream-theme [class*="rounded-lg"] {
+  border-radius: 0.5rem !important;
+}
+.doom-cream-theme [class*="rounded-full"] {
+  border-radius: 9999px !important;
+}
+
+/* ============================================================================
+   RECORDED AUDIO FORENSICS — COHESIVE STUDIO REDESIGN (.rf-shell)
+   Works cleanly in BOTH Doom Green Dark Mode and Cream Throne Mode
+   ============================================================================ */
+.rf-shell {
+  --rf-bg: #040c07;
+  --rf-surface: rgba(8, 24, 16, 0.92);
+  --rf-surface-elev: rgba(13, 35, 23, 0.95);
+  --rf-border: rgba(52, 211, 153, 0.2);
+  --rf-border-strong: rgba(52, 211, 153, 0.42);
+  --rf-accent: #10b981;
+  --rf-accent-bright: #34d399;
+  --rf-ink: #ecfdf5;
+  --rf-muted: #7cb396;
+  background-color: var(--rf-bg) !important;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 88% 100%, rgba(5, 150, 105, 0.1) 0%, transparent 45%),
+    linear-gradient(rgba(52, 211, 153, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 211, 153, 0.03) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px !important;
+  color: var(--rf-ink) !important;
+}
+
+.rf-shell.doom-cream-theme {
+  --rf-bg: #f6efe0;
+  --rf-surface: rgba(255, 252, 243, 0.94);
+  --rf-surface-elev: rgba(244, 235, 212, 0.96);
+  --rf-border: rgba(154, 116, 41, 0.24);
+  --rf-border-strong: rgba(154, 116, 41, 0.5);
+  --rf-accent: #9a7429;
+  --rf-accent-bright: #b88b32;
+  --rf-ink: #2b2113;
+  --rf-muted: #6f5f43;
+  background-color: var(--rf-bg) !important;
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(199, 162, 75, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 88% 100%, rgba(154, 116, 41, 0.12) 0%, transparent 45%),
+    linear-gradient(rgba(154, 116, 41, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154, 116, 41, 0.045) 1px, transparent 1px) !important;
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px !important;
+  color: var(--rf-ink) !important;
+}
+
+.rf-shell header {
+  background: var(--rf-surface) !important;
+  border-bottom: 1px solid var(--rf-border) !important;
+  backdrop-filter: blur(18px) !important;
+  box-shadow: 0 8px 30px -18px rgba(0, 0, 0, 0.55) !important;
+}
+
+.rf-shell main {
+  animation: doomFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rf-shell main section,
+.rf-shell main [class*="rounded-2xl"][class*="border"],
+.rf-shell main [class*="rounded-xl"][class*="border"] {
+  background: var(--rf-surface) !important;
+  border: 1px solid var(--rf-border) !important;
+  box-shadow: 0 18px 42px -24px rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(12px) !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.28s ease !important;
+}
+
+.rf-shell main [class*="rounded-2xl"][class*="border"]:hover {
+  border-color: var(--rf-border-strong) !important;
+  transform: translateY(-2px);
+}
+
+.rf-shell .rf-accent-pill {
+  border: 1px solid var(--rf-border-strong);
+  background: var(--rf-surface-elev);
+  color: var(--rf-accent-bright);
+  box-shadow: 0 0 18px -8px var(--rf-accent);
+}
+
+.rf-shell .pb-primary-btn {
+  background: linear-gradient(135deg, var(--rf-accent), var(--rf-accent-bright)) !important;
+  color: #041109 !important;
+  border: none !important;
+  box-shadow: 0 10px 26px -10px var(--rf-accent) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+.rf-shell.doom-cream-theme .pb-primary-btn {
+  color: #fffdf6 !important;
+}
+
+.rf-shell .pb-primary-btn:hover {
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 14px 32px -10px var(--rf-accent-bright) !important;
+}
+
+/* Recorded analysis: calm cream editorial style, rather than a dense terminal UI. */
+.rf-shell.doom-cream-theme {
+  background-image: none !important;
+  background-size: auto !important;
+}
+
+.rf-shell.doom-cream-theme header {
+  background: rgba(255, 252, 243, 0.96) !important;
+  border-bottom-color: rgba(154, 116, 41, 0.18) !important;
+  box-shadow: 0 8px 28px -22px rgba(52, 41, 25, 0.5) !important;
+}
+
+.rf-shell.doom-cream-theme header [class*="bg-[#0d161e]"],
+.rf-shell.doom-cream-theme header [class*="bg-slate-800"] {
+  background: #f1e8d2 !important;
+  border-color: rgba(154, 116, 41, 0.24) !important;
+  color: #5f4c2c !important;
+  box-shadow: none !important;
+}
+
+.rf-shell.doom-cream-theme header [class*="text-white"],
+.rf-shell.doom-cream-theme header [class*="text-slate-300"] {
+  color: #3d321f !important;
+}
+
+.rf-shell.doom-cream-theme [class*="bg-[#06090d]"],
+.rf-shell.doom-cream-theme [class*="bg-[#080d13]"],
+.rf-shell.doom-cream-theme [class*="bg-[#091118]"],
+.rf-shell.doom-cream-theme [class*="bg-[#070c12]"] {
+  background: rgba(255, 252, 243, 0.96) !important;
+  border-color: rgba(154, 116, 41, 0.22) !important;
+  box-shadow: 0 18px 42px -34px rgba(52, 41, 25, 0.38) !important;
+}
+
+.rf-shell.doom-cream-theme main [class*="border-slate-"],
+.rf-shell.doom-cream-theme aside [class*="border-slate-"] {
+  border-color: rgba(154, 116, 41, 0.16) !important;
+}
+
+.rf-shell.doom-cream-theme [class*="text-slate-400"],
+.rf-shell.doom-cream-theme [class*="text-slate-500"],
+.rf-shell.doom-cream-theme [class*="text-slate-600"] {
+  color: #74684f !important;
+}
+
+.rf-shell.doom-cream-theme [class*="text-slate-200"],
+.rf-shell.doom-cream-theme [class*="text-slate-300"],
+.rf-shell.doom-cream-theme [class*="text-white"] {
+  color: #3d321f !important;
+}
+
+.rf-shell.doom-cream-theme [class*="bg-slate-800"],
+.rf-shell.doom-cream-theme [class*="bg-slate-900"] {
+  background: #eee4c9 !important;
+  border-color: rgba(154, 116, 41, 0.18) !important;
+  color: #5f4c2c !important;
+}
+
+.rf-shell.doom-cream-theme [class*="rounded-2xl"][class*="border"] {
+  border-radius: 0.875rem !important;
+}
+
+.rf-shell.doom-cream-theme main [class*="p-5"][class*="border"]:hover,
+.rf-shell.doom-cream-theme aside [class*="p-5"][class*="border"]:hover {
+  transform: none !important;
+  box-shadow: 0 18px 42px -34px rgba(52, 41, 25, 0.38) !important;
+}
+
+/* Less dashboard, more document / forensic workspace. */
+@keyframes rf-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rf-line-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes rf-soft-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.rf-shell main > div:first-child,
+.rf-shell main > aside {
+  animation: rf-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rf-shell main > aside {
+  animation-delay: 0.08s;
+}
+
+.rf-shell main [class*="rounded-2xl"][class*="border"],
+.rf-shell main [class*="rounded-xl"][class*="border"],
+.rf-shell.doom-cream-theme [class*="rounded-2xl"],
+.rf-shell.doom-cream-theme [class*="rounded-xl"] {
+  border-radius: 0.45rem !important;
+}
+
+.rf-shell main [class*="h-2"][class*="rounded-full"] > div {
+  animation: rf-line-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+  transform-origin: left;
+}
+
+.rf-shell [class*="border-dashed"] {
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.rf-shell [class*="border-dashed"]:hover {
+  transform: translateY(-2px);
+}
+
+.rf-shell header button,
+.rf-shell main button,
+.rf-shell footer button {
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.rf-shell header button:active,
+.rf-shell main button:active,
+.rf-shell footer button:active {
+  transform: scale(0.98);
+}
+
+/* Separate recorded-background palettes for light and dark themes. */
+.rf-recorded-bg {
+  background: #f6efe0;
+}
+
+.rf-recorded-bg::before,
+.rf-recorded-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+.rf-recorded-bg::before {
+  width: 520px;
+  height: 520px;
+  left: -180px;
+  top: 18%;
+  background: rgba(199, 162, 75, 0.14);
+}
+
+.rf-recorded-bg::after {
+  width: 460px;
+  height: 460px;
+  right: -120px;
+  bottom: -80px;
+  background: rgba(154, 116, 41, 0.12);
+}
+
+html[data-theme="doom-dark"] .rf-recorded-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(52, 211, 153, 0.09), transparent 28rem),
+    radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.07), transparent 24rem),
+    #040c07;
+}
+
+html[data-theme="doom-dark"] .rf-recorded-bg::before {
+  background: rgba(16, 185, 129, 0.1);
+}
+
+html[data-theme="doom-dark"] .rf-recorded-bg::after {
+  background: rgba(52, 211, 153, 0.07);
+}
+
+html[data-theme="doom-dark"] .rf-recorded-bg svg path {
+  stroke: #34d399;
+  filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.16));
+}
+
+/* Theme-aware footer. */
+.rf-shell footer {
+  border-radius: 0;
+  backdrop-filter: blur(18px);
+}
+
+.rf-shell.doom-cream-theme footer {
+  background: rgba(239, 231, 211, 0.96) !important;
+  color: #66583f !important;
+  border-top: 1px solid rgba(154, 116, 41, 0.22) !important;
+  box-shadow: 0 -18px 48px -38px rgba(52, 41, 25, 0.5);
+}
+
+.rf-shell.doom-cream-theme footer [class*="border-slate"] {
+  border-color: rgba(154, 116, 41, 0.16) !important;
+}
+
+.rf-shell.doom-cream-theme footer button {
+  color: #66583f;
+}
+
+.rf-shell.doom-cream-theme footer button:hover {
+  color: #8b6928;
+}
+
+.rf-shell.doom-dashboard-theme footer {
+  background: rgba(4, 12, 7, 0.96) !important;
+  color: #94c8ad !important;
+  border-top: 1px solid rgba(52, 211, 153, 0.16) !important;
+}
+

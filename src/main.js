@@ -1170,10 +1170,37 @@ function lockDoomHeroMode() {
 }
 
 lenis.on('scroll', ({ scroll }) => {
-  if (heroLocked && scroll < heroLockY - 1) {
-    lenis.scrollTo(heroLockY, { immediate: true, force: true });
+  if (heroLocked && scroll < heroLockY) {
+    window.scrollTo(0, heroLockY);
   }
 });
+
+// Prevent upward wheel/keyboard jitter when at the locked hero screen
+window.addEventListener(
+  'wheel',
+  (event) => {
+    if (heroLocked && event.deltaY < 0 && window.scrollY <= heroLockY + 2) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  },
+  { passive: false, capture: true }
+);
+
+window.addEventListener(
+  'keydown',
+  (event) => {
+    if (
+      heroLocked &&
+      ['ArrowUp', 'PageUp', 'Home'].includes(event.key) &&
+      window.scrollY <= heroLockY + 2
+    ) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+  },
+  { capture: true }
+);
 
 function stopAutoIntro({ pauseAudio = false } = {}) {
   if (!autoIntro.active) return;
@@ -1517,7 +1544,7 @@ const getFrontendBaseUrl = () => {
 
 battleworldBtn.addEventListener('click', (event) => {
   event.stopPropagation();
-  window.location.assign(`${getFrontendBaseUrl()}/dashboard`);
+  window.location.assign(`${getFrontendBaseUrl()}/`);
 });
 
 const scrollFeaturesBtn = document.getElementById('scroll-features-btn');
@@ -1534,7 +1561,7 @@ if (scrollFeaturesBtn) {
 if (gauntletEnterBtn) {
   gauntletEnterBtn.addEventListener('click', (event) => {
     event.stopPropagation();
-    window.location.assign(`${getFrontendBaseUrl()}/dashboard`);
+    window.location.assign(`${getFrontendBaseUrl()}/`);
   });
 }
 
@@ -1569,7 +1596,7 @@ footerNavBtns.forEach((btn) => {
     } else if (target === 'about') {
       window.location.assign('/about.html');
     } else if (target === 'dashboard') {
-      window.location.assign(`${getFrontendBaseUrl()}/dashboard`);
+      window.location.assign(`${getFrontendBaseUrl()}/`);
     } else if (target === 'login') {
       window.location.assign(`${getFrontendBaseUrl()}/oauth`);
     }
@@ -1581,7 +1608,11 @@ throneNavBtns.forEach((btn) => {
     event.stopPropagation();
     const section = btn.dataset.nav;
     if (section === 'home') {
-      window.location.assign('/');
+      if (heroLocked) {
+        lenis.scrollTo(heroLockY, { duration: 0.6 });
+      } else {
+        window.location.assign('/?skipIntro=1');
+      }
     } else if (section === 'login') {
       window.location.assign(`${getFrontendBaseUrl()}/oauth`);
     } else if (section === 'about') {
@@ -1928,6 +1959,29 @@ function initGauntletShowcase(sourceScene) {
   });
   resizeObserver.observe(showcaseCanvas);
 
+  const leaderSvg = document.getElementById('gauntlet-leader-svg');
+  const stageEl = showcaseCanvas.closest('.gauntlet-space-stage');
+  const calloutEls = Array.from({ length: 6 }, (_, i) =>
+    document.querySelector(`.stone-callout--${i + 1}`)
+  );
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const leaderItems = leaderSvg
+    ? CRYSTAL_STOPS.map((stop, i) => {
+        const hex = `#${stop.color.getHexString()}`;
+        const line = document.createElementNS(svgNS, 'line');
+        line.setAttribute('stroke', hex);
+        line.setAttribute('stroke-width', '1.5');
+        line.setAttribute('stroke-opacity', '0.8');
+        const dot = document.createElementNS(svgNS, 'circle');
+        dot.setAttribute('r', '4');
+        dot.setAttribute('fill', hex);
+        leaderSvg.appendChild(line);
+        leaderSvg.appendChild(dot);
+        return { stop, line, dot, callout: calloutEls[i], isLeft: i < 3 };
+      })
+    : [];
+  const tempVec = new THREE.Vector3();
+
   const showcaseClock = new THREE.Clock();
   function renderShowcase() {
     requestAnimationFrame(renderShowcase);
@@ -1938,7 +1992,33 @@ function initGauntletShowcase(sourceScene) {
     pivot.rotation.y += (targetRotY - pivot.rotation.y) * 0.08;
     pivot.rotation.x += (targetRotX - pivot.rotation.x) * 0.08;
     pivot.position.y = Math.sin(t * 1.4) * 0.08;
+    pivot.updateMatrixWorld(true);
     showcaseRenderer.render(showcaseScene, showcaseCamera);
+
+    if (leaderSvg && stageEl && leaderItems.length) {
+      const stageRect = stageEl.getBoundingClientRect();
+      const canvasRect = showcaseCanvas.getBoundingClientRect();
+      const offsetX = canvasRect.left - stageRect.left;
+      const offsetY = canvasRect.top - stageRect.top;
+
+      leaderItems.forEach(({ stop, line, dot, callout, isLeft }) => {
+        if (!callout) return;
+        tempVec.copy(stop.localPos).applyMatrix4(pivot.matrixWorld).project(showcaseCamera);
+        const gx = offsetX + (tempVec.x * 0.5 + 0.5) * canvasRect.width;
+        const gy = offsetY + (-tempVec.y * 0.5 + 0.5) * canvasRect.height;
+
+        const cRect = callout.getBoundingClientRect();
+        const bx = (isLeft ? cRect.right : cRect.left) - stageRect.left;
+        const by = cRect.top + cRect.height / 2 - stageRect.top;
+
+        line.setAttribute('x1', bx.toFixed(1));
+        line.setAttribute('y1', by.toFixed(1));
+        line.setAttribute('x2', gx.toFixed(1));
+        line.setAttribute('y2', gy.toFixed(1));
+        dot.setAttribute('cx', gx.toFixed(1));
+        dot.setAttribute('cy', gy.toFixed(1));
+      });
+    }
   }
   renderShowcase();
 }

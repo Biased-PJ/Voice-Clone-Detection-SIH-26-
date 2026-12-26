@@ -99,12 +99,19 @@ export const RecordedWaveformPlayer: React.FC<RecordedWaveformPlayerProps> = ({
       animRef.current = requestAnimationFrame(draw);
       ctx.clearRect(0, 0, width, height);
 
-      ctx.fillStyle = '#060a0f';
+      const isCreamTheme = document.documentElement.getAttribute('data-theme') !== 'doom-dark';
+      const themePrimaryColor = isCreamTheme
+        ? (isAiGenerated ? '#a85545' : '#8b6928')
+        : primaryColor;
+      const themeGlowColor = isCreamTheme
+        ? (isAiGenerated ? 'rgba(168, 85, 69, 0.28)' : 'rgba(139, 105, 40, 0.28)')
+        : glowColor;
+      ctx.fillStyle = isCreamTheme ? '#fffaf0' : '#060a0f';
       ctx.fillRect(0, 0, width, height);
 
       const centerY = height / 2;
 
-      ctx.strokeStyle = 'rgba(51, 65, 85, 0.3)';
+      ctx.strokeStyle = isCreamTheme ? 'rgba(139, 105, 40, 0.16)' : 'rgba(51, 65, 85, 0.3)';
       ctx.lineWidth = 1;
       ctx.setLineDash([6, 6]);
       ctx.beginPath();
@@ -140,18 +147,18 @@ export const RecordedWaveformPlayer: React.FC<RecordedWaveformPlayerProps> = ({
 
         const isPast = x <= progressX;
         ctx.fillStyle = isPast
-          ? primaryColor
+          ? themePrimaryColor
           : isAiGenerated
-          ? 'rgba(244, 63, 94, 0.25)'
-          : 'rgba(45, 212, 191, 0.25)';
+          ? (isCreamTheme ? 'rgba(168, 85, 69, 0.24)' : 'rgba(244, 63, 94, 0.25)')
+          : (isCreamTheme ? 'rgba(139, 105, 40, 0.24)' : 'rgba(45, 212, 191, 0.25)');
 
         ctx.fillRect(x, centerY - barHeight / 2, barWidth, barHeight);
       }
 
       ctx.beginPath();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = primaryColor;
-      ctx.shadowColor = glowColor;
+      ctx.strokeStyle = themePrimaryColor;
+      ctx.shadowColor = themeGlowColor;
       ctx.shadowBlur = isPlaying ? 12 : 4;
 
       for (let i = 0; i < width; i += 6) {
@@ -172,7 +179,7 @@ export const RecordedWaveformPlayer: React.FC<RecordedWaveformPlayerProps> = ({
         ctx.lineTo(progressX, height);
         ctx.stroke();
 
-        ctx.fillStyle = primaryColor;
+        ctx.fillStyle = themePrimaryColor;
         ctx.beginPath();
         ctx.arc(progressX, 10, 5, 0, Math.PI * 2);
         ctx.fill();

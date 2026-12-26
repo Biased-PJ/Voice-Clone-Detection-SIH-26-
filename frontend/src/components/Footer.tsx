@@ -1,49 +1,26 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Lock, Activity, X } from 'lucide-react';
+import { ShieldCheck, X } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const [activeModal, setActiveModal] = useState<'terms' | 'privacy' | 'compliance' | null>(null);
 
   return (
     <>
-      <footer className="relative z-10 w-full mt-12 pt-8 pb-10 border-t border-slate-800/80 bg-[#05090d]/95 backdrop-blur-md text-slate-400 font-['Plus_Jakarta_Sans',sans-serif]">
-        <div className="max-w-[1680px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col gap-6">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 border-b border-slate-800/60 font-mono text-xs">
-            <div className="flex items-center gap-3">
-              <span className="text-[#22d3ee] text-sm leading-none drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]">
-                ◆
-              </span>
-              <span className="font-['Space_Grotesk'] font-bold text-sm text-[#2dd4bf] tracking-widest uppercase">
-                RAVERS
-              </span>
-              <span className="text-slate-600 hidden sm:inline">|</span>
-              <span className="text-slate-400 text-[11px] hidden sm:inline">
-                Voice Threat Intelligence & Acoustic Forensics
-              </span>
+      <footer className="relative z-10 w-full mt-10 border-t bg-[#05090d]/95 backdrop-blur-md text-slate-400 font-['Plus_Jakarta_Sans',sans-serif]">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-8 py-5">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div>
+              <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-mono">
+                <span className="text-emerald-400">RAVERS</span>
+                <span className="opacity-40">/</span>
+                <span>Recorded analysis</span>
+              </div>
+              <p className="mt-2 text-[11px] opacity-70">
+                Acoustic evidence, kept clear and reviewable.
+              </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-4 text-[11px]">
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="font-bold">NODE US-EAST-01 ACTIVE</span>
-              </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300">
-                <Activity className="w-3 h-3 text-cyan-400" />
-                <span>18ms SIP Latency</span>
-              </div>
-              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300">
-                <Lock className="w-3 h-3 text-teal-400" />
-                <span>SHA-256 Tamper Sealed</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs">
-            <p className="text-slate-400 max-w-2xl leading-relaxed text-[11.5px]">
-              Ravers delivers real-time voice clone detection, neural vocoder analysis, and social-engineering defense with verifiable cryptographic evidence.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11.5px]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-mono">
               <button
                 type="button"
                 onClick={() => setActiveModal('compliance')}
@@ -68,9 +45,9 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-slate-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[10.5px] font-mono text-slate-400">
-            <span>© 2026 Ravers. All rights reserved.</span>
-            <span>Location shown may be inaccurate and is intended for reference only.</span>
+          <div className="mt-5 pt-4 border-t border-slate-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[10.5px] font-mono opacity-70">
+            <span>© 2027 Ravers. All rights reserved.</span>
+            <span>Analysis location is approximate.</span>
           </div>
         </div>
       </footer>

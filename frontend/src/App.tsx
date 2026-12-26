@@ -1,10 +1,5 @@
 import React, { useState } from 'react';
-import { Mic, ArrowUp } from 'lucide-react';
-import { Header } from './components/Header';
 import { Dashboard } from './components/Dashboard';
-import { SoundWaveBackground } from './components/SoundWaveBackground';
-import { RadarDetectionSweep } from './components/RadarDetectionSweep';
-import { FiveCheckpoints } from './components/FiveCheckpoints';
 import { AnalysisModal } from './components/AnalysisModal';
 import { AuthModal } from './components/AuthModal';
 import { LiveAnalysisPage } from './components/LiveAnalysisPage';
@@ -16,7 +11,7 @@ import { UserProfile } from './types';
 
 const DOOM_URL =
   (import.meta as any).env?.VITE_DOOM_URL ||
-  ((import.meta as any).env?.PROD ? '/?skipIntro=1' : 'http://127.0.0.1:5173/?skipIntro=1');
+  ((import.meta as any).env?.PROD ? '/?skipIntro=1' : 'http://localhost:5174/');
 
 const getNormalizedPath = () => {
   const stripped = window.location.pathname.replace(/^\/app(?=\/|$)/, '') || '/';
@@ -41,7 +36,7 @@ function AppContent() {
 
   const [currentView, setCurrentView] = useState<'dashboard' | 'landing' | 'live-analysis' | 'recorded-analysis' | 'call-intelligence'>(() => {
     const path = getNormalizedPath();
-    return path === '/dashboard' ? 'recorded-analysis' : 'landing';
+    return path === '/' ? 'recorded-analysis' : 'landing';
   });
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
@@ -63,25 +58,25 @@ function AppContent() {
     if (path === '/oauth') {
       setAuthMode('login');
       setAuthModalOpen(true);
-    } else if (path === '/dashboard') {
+    } else if (path === '/') {
       setCurrentView('recorded-analysis');
       if (!user) {
         setAuthMode('login');
-        setAuthReason('Sign in to enter Recorded Audio Forensics.');
+        setAuthReason('Sign in to enter BattleWorld.');
         setAuthModalOpen(true);
       }
     }
   }, [user]);
 
   const handleNavigate = (view: 'dashboard' | 'live-analysis' | 'recorded-analysis' | 'call-intelligence' | 'landing', tab?: string) => {
-    if (view === 'dashboard' || view === 'landing') {
+    if (view === 'landing') {
       window.location.assign(DOOM_URL);
       return;
     }
     if (tab) {
       setDashboardTab(tab);
     }
-    setCurrentView(view === 'dashboard' ? 'recorded-analysis' : view);
+    setCurrentView(view);
   };
 
   const [pendingAnalysis, setPendingAnalysis] = useState<{
@@ -125,7 +120,7 @@ function AppContent() {
       setAuthReason(null);
     } else {
       const path = getNormalizedPath();
-      setCurrentView(path === '/dashboard'
+      setCurrentView(path === '/'
         ? 'recorded-analysis'
         : path === '/oauth'
           ? 'recorded-analysis'
@@ -213,91 +208,16 @@ function AppContent() {
           onNavigateCallIntelligence={() => handleNavigate('call-intelligence')}
         />
       ) : (
-        <div className="relative min-h-screen flex flex-col justify-between overflow-x-hidden font-['Plus_Jakarta_Sans',sans-serif] bg-[#080d11] text-slate-100">
-          <SoundWaveBackground />
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed -top-40 left-1/4 w-[700px] h-[700px] rounded-full bg-cyan-500/5 blur-[140px] z-0"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed top-1/3 right-10 w-[500px] h-[500px] rounded-full bg-teal-500/5 blur-[120px] z-0"
-          />
-
-          <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-16 flex flex-col justify-between flex-1">
-            <Header
-              user={user}
-              onOpenAuth={handleOpenAuth}
-              onSignOut={handleSignOut}
-              onGoToDashboard={user ? () => handleNavigate('dashboard') : undefined}
-              onGoToLiveAnalysis={() => handleNavigate('live-analysis')}
-              onGoToRecordedAnalysis={() => handleNavigate('recorded-analysis')}
-              onGoToCallIntelligence={() => handleNavigate('call-intelligence')}
-            />
-
-            <main className="py-8 sm:py-14 my-auto">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 xl:gap-14 items-center">
-                <div className="lg:col-span-7 flex flex-col justify-center">
-                  <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-slate-800/90 bg-[#091117]/80 text-[11px] font-mono tracking-wider text-slate-300 mb-6 w-fit select-none shadow-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8] shadow-[0_0_8px_#38bdf8]" />
-                    <span className="uppercase">VOICE THREAT INTELLIGENCE PLATFORM</span>
-                  </div>
-
-                  <h1 className="text-4xl sm:text-5xl lg:text-[58px] font-extrabold text-white tracking-[-0.035em] leading-[1.08] mb-6">
-                    <span>Detect the voice.</span>
-                    <br />
-                    <span className="text-[#22d3ee] drop-shadow-[0_0_20px_rgba(34,211,238,0.3)]">
-                      Understand
-                    </span>{' '}
-                    <span>the threat.</span>
-                    <br />
-                    <span>Stay one step ahead.</span>
-                  </h1>
-
-                  <p className="text-slate-400 text-base sm:text-[17px] leading-[1.65] max-w-xl font-normal mb-8">
-                    Ravers analyzes calls in real time to surface AI-cloned voices,
-                    social-engineering scripts, and fraud patterns — with evidence, not just a score.
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-4">
-                    <button
-                      type="button"
-                      id="start-voice-analysis-btn"
-                      onClick={() => handleOpenAnalysis('mic')}
-                      className="px-6 py-3.5 rounded-xl bg-[#2dd4bf] hover:bg-[#22d3ee] text-slate-950 font-bold text-sm sm:text-[15px] flex items-center gap-2.5 shadow-[0_0_25px_rgba(45,212,191,0.35)] transition-all duration-200 cursor-pointer group hover:scale-[1.02] active:scale-[0.98]"
-                    >
-                      <Mic className="w-4 h-4 text-slate-950 fill-current" />
-                      <span>Start Live Voice Analysis</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      id="analyze-audio-btn"
-                      onClick={() => handleNavigate('recorded-analysis')}
-                      className="px-6 py-3.5 rounded-xl bg-[#091117] hover:bg-[#0f1922] border border-slate-700 hover:border-teal-500/40 text-white font-semibold text-sm sm:text-[15px] flex items-center gap-2.5 transition-all duration-200 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
-                    >
-                      <ArrowUp className="w-4 h-4 text-teal-400" />
-                      <span>Analyze Recorded Audio</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-5 flex justify-center lg:justify-end">
-                  <RadarDetectionSweep
-                    isAnalyzing={isModalOpen}
-                    onClick={() => handleOpenAnalysis('mic')}
-                  />
-                </div>
-              </div>
-
-              <FiveCheckpoints
-                activeCheckpoint={selectedCheckpoint}
-                onSelectCheckpoint={handleCheckpointClick}
-              />
-            </main>
-
-            <Footer />
+        <div className="min-h-screen flex items-center justify-center bg-[#f7f1df] text-[#342919] font-['Plus_Jakarta_Sans',sans-serif]">
+          <div className="text-center space-y-4 p-8">
+            <h1 className="text-3xl font-black tracking-[0.2em]">D.O.O.M.</h1>
+            <button
+              type="button"
+              onClick={() => window.location.assign(DOOM_URL)}
+              className="px-6 py-2.5 border border-[#9a7429] text-[#342919] font-semibold tracking-wider uppercase text-xs hover:bg-[#9a7429] hover:text-white transition-colors cursor-pointer"
+            >
+              Return to Home
+            </button>
           </div>
         </div>
       )}
