@@ -227,6 +227,7 @@ function AppContent() {
         onClose={() => setIsModalOpen(false)}
         initialMode={modalMode}
         initialCheckpoint={selectedCheckpoint}
+        authToken={authToken}
       />
 
       <AuthModal

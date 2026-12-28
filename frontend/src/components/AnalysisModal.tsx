@@ -20,6 +20,7 @@ import {
 import confetti from 'canvas-confetti';
 import { AudioAnalysisResult } from '../types';
 import { analyzeAudioFile } from '../utils/audioAnalyzer';
+import { analyzeAudio as analyzeAudioBackend } from '../utils/api';
 import { generatePdfReport } from '../utils/pdfGenerator';
 
 interface AnalysisModalProps {
@@ -27,6 +28,7 @@ interface AnalysisModalProps {
   onClose: () => void;
   initialMode?: 'mic' | 'upload' | 'demo';
   initialCheckpoint?: string | null;
+  authToken: string | null;
 }
 
 export const AnalysisModal: React.FC<AnalysisModalProps> = ({
@@ -34,6 +36,7 @@ export const AnalysisModal: React.FC<AnalysisModalProps> = ({
   onClose,
   initialMode = 'mic',
   initialCheckpoint,
+  authToken,
 }) => {
   const [activeTab, setActiveTab] = useState<'mic' | 'upload' | 'demo'>('mic');
   const [isRecording, setIsRecording] = useState(false);
@@ -41,6 +44,7 @@ export const AnalysisModal: React.FC<AnalysisModalProps> = ({
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [currentCheckpointIndex, setCurrentCheckpointIndex] = useState(0);
   const [analysisResult, setAnalysisResult] = useState<AudioAnalysisResult | null>(null);
+  const [analysisError, setAnalysisError] = useState<string | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -81,6 +85,7 @@ export const AnalysisModal: React.FC<AnalysisModalProps> = ({
     if (audioUrl) URL.revokeObjectURL(audioUrl);
     setAudioUrl(null);
     setAnalysisResult(null);
+    setAnalysisError(null);
     setIsAnalyzing(false);
     setIsPlaying(false);
     setCurrentTime(0);
@@ -124,6 +129,7 @@ export const AnalysisModal: React.FC<AnalysisModalProps> = ({
   const executePipeline = async (file: File) => {
     setIsAnalyzing(true);
     setAnalysisResult(null);
+    setAnalysisError(null);
     setCurrentCheckpointIndex(0);
 
     const stepInterval = setInterval(() => {
@@ -135,7 +141,34 @@ export const AnalysisModal: React.FC<AnalysisModalProps> = ({
     }, 550);
 
     try {
-      const { result, audioUrl: url } = await analyzeAudioFile(file);
+      if (!authToken) throw new Error('Please sign in again before running backend analysis.');
+      const { result: localMetadata, audioUrl: url } = await analyzeAudioFile(file);
+      const backend = await analyzeAudioBackend(file, `modal-${Date.now()}`, 'auto', authToken);
+      const aiVoiceScore = Math.round(backend.synthetic_probability * 100);
+      const result: AudioAnalysisResult = {
+        fileName: file.name,
+        fileSize: `${(file.size / (1024 * 1024)).toFixed(2)} MB`,
+        duration: localMetadata.duration,
+        sampleRate: localMetadata.sampleRate,
+        isAiGenerated: backend.synthetic_probability >= 0.5,
+        confidenceScore: Math.max(aiVoiceScore, 100 - aiVoiceScore),
+        aiVoiceScore,
+        scamIntentScore: backend.risk_score,
+        threatCategory: backend.risk_level,
+        recommendedAction: backend.suggestion,
+        analysisTimestamp: new Date().toISOString(),
+        acousticMetrics: {
+          spectralCentroid: 0, zeroCrossingRate: 0, jitterPercent: 0, shimmerPercent: 0,
+          harmonicToNoiseRatio: 0, vocoderArtifactProbability: backend.synthetic_probability,
+        },
+        checkpoints: [
+          { id: 'capture', name: 'Audio capture', status: 'passed', detail: 'Audio received and processed by the backend.' },
+          { id: 'spectral', name: 'AI voice detection', status: aiVoiceScore >= 70 ? 'failed' : aiVoiceScore >= 40 ? 'warning' : 'passed', detail: `Backend synthetic-voice probability: ${aiVoiceScore}%.` },
+          { id: 'authenticity', name: 'Speaker authenticity', status: backend.speaker_match_probability < 0.4 ? 'failed' : backend.speaker_match_probability < 0.7 ? 'warning' : 'passed', detail: `Backend speaker-match probability: ${Math.round(backend.speaker_match_probability * 100)}%.` },
+          { id: 'threat', name: 'Threat detection', status: backend.risk_score >= 70 ? 'failed' : backend.risk_score >= 40 ? 'warning' : 'passed', detail: backend.risk_factors.join('; ') || 'No additional risk factors were returned.' },
+          { id: 'action', name: 'Recommended action', status: 'passed', detail: backend.suggestion },
+        ],
+      };
 
       setTimeout(() => {
         clearInterval(stepInterval);
@@ -146,17 +179,13 @@ export const AnalysisModal: React.FC<AnalysisModalProps> = ({
         setIsAnalyzing(false);
 
         if (!result.isAiGenerated) {
-          confetti({
-            particleCount: 40,
-            spread: 60,
-            origin: { y: 0.6 },
-            colors: ['#22d3ee', '#2dd4bf', '#14b8a6'],
-          });
+          confetti({ particleCount: 40, spread: 60, origin: { y: 0.6 }, colors: ['#22d3ee', '#2dd4bf', '#14b8a6'] });
         }
-      }, 2800);
+      }, 900);
     } catch (err) {
       clearInterval(stepInterval);
       setIsAnalyzing(false);
+      setAnalysisError(err instanceof Error ? err.message : 'Backend analysis failed.');
       console.error(err);
     }
   };
@@ -588,6 +617,12 @@ export const AnalysisModal: React.FC<AnalysisModalProps> = ({
               })}
             </div>
           </div>
+
+          {analysisError && (
+            <div role="alert" className="mx-5 mb-4 rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+              Backend analysis failed: {analysisError}
+            </div>
+          )}
 
           {analysisResult && (
             <div className="space-y-4 animate-fadeIn">
