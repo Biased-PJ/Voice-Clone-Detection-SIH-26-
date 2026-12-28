@@ -461,7 +461,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
     return (
       <LiveAnalysisPage
         user={user}
-      authToken={authToken}
+        authToken={authToken}
         onBackToDashboard={() => setActiveTab('Overview')}
         onViewLanding={onViewLanding}
         onNavigate={(view, tab) => {
@@ -483,7 +483,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
     return (
       <RecordedAnalysisPage
         user={user}
-      authToken={authToken}
+        authToken={authToken}
         onBackToDashboard={() => setActiveTab('Overview')}
         onViewLanding={onViewLanding}
         onNavigate={(view, tab) => {
@@ -505,7 +505,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
     return (
       <CallIntelligencePage
         user={user}
-      authToken={authToken}
+        authToken={authToken}
         initialCallId={selectedCallIdForIntel}
         onBackToDashboard={() => setActiveTab('Overview')}
         onViewLanding={onViewLanding}
@@ -551,7 +551,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
           }
         }}
         user={user}
-      authToken={authToken}
+        authToken={authToken}
         onSignOut={onSignOut}
         isOverlay={true}
       />
@@ -622,15 +622,15 @@ export const Dashboard: React.FC<DashboardProps> = ({
       <header className="relative z-20 border-b border-slate-800/90 bg-[#080d12]/90 backdrop-blur-md sticky top-0 px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3 sm:gap-4">
           <div className="flex items-center gap-2.5 select-none">
-            <span className="text-[#22d3ee] text-sm leading-none drop-shadow-[0_0_8px_rgba(34,211,238,0.7)]">
+            {/* <span className="text-[#22d3ee] text-sm leading-none drop-shadow-[0_0_8px_rgba(34,211,238,0.7)]">
               ◆
-            </span>
-            <span className="font-['Space_Grotesk'] font-bold text-base sm:text-lg text-[#2dd4bf] tracking-widest drop-shadow-[0_0_12px_rgba(45,212,191,0.35)]">
+            </span> */}
+            {/* <span className="font-['Space_Grotesk'] font-bold text-base sm:text-lg text-[#2dd4bf] tracking-widest drop-shadow-[0_0_12px_rgba(45,212,191,0.35)]">
               RAVERS
             </span>
             <span className="hidden sm:inline-block px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/25 text-teal-400 text-[10px] font-mono tracking-wider uppercase ml-1">
               Command Suite
-            </span>
+            </span> */}
           </div>
 
           <button

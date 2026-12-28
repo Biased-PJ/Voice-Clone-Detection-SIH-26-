@@ -379,39 +379,54 @@ div[class*="rounded-full"][class*="blur-"] {
 }
 
 /* ============================================================================
-   D.O.O.M. GREEN TACTICAL DASHBOARD THEME
-   Scoped to .doom-dashboard-theme so OAuth (#voiceguardian-auth-modal)
-   and Landing pages remain in the cream/ivory throne palette.
+   D.O.O.M. DARK THEME — TWO-TONE GREEN (DARK GREEN + LIGHT GREEN)
+   Sharp 0px geometry everywhere. Zero cream box leaks.
    ============================================================================ */
 .doom-dashboard-theme {
-  --doom-bg-deep: #040d08;
-  --doom-bg-panel: #081a10;
-  --doom-bg-elevated: #0d2618;
-  --doom-emerald: #10b981;
-  --doom-emerald-bright: #34d399;
-  --doom-emerald-dim: #059669;
+  --doom-bg-deep: #04100a;
+  --doom-bg-light: #0f3822;
+  --doom-bg-panel: #081e13;
+  --doom-bg-elevated: #0e2e1e;
+  --doom-border: rgba(52, 211, 153, 0.24);
+  --doom-border-strong: rgba(52, 211, 153, 0.45);
+  --doom-accent: #10b981;
+  --doom-accent-bright: #34d399;
+  --doom-accent-dim: #059669;
   --doom-text-primary: #ecfdf5;
   --doom-text-secondary: #a7f3d0;
-  --doom-text-muted: #6b9e84;
+  --doom-text-muted: #6ee7b7;
   background-color: var(--doom-bg-deep) !important;
-  background-image:
-    radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
-    radial-gradient(circle at 85% 85%, rgba(5, 150, 105, 0.07) 0%, transparent 45%) !important;
+  background-image: linear-gradient(135deg, var(--doom-bg-deep) 0%, #071e12 45%, var(--doom-bg-light) 100%) !important;
+  background-attachment: fixed !important;
   color: var(--doom-text-primary) !important;
 }
 
 .doom-dashboard-theme [class*="bg-[#080d11]"],
+.doom-dashboard-theme [class*="bg-[#080d13]"],
 .doom-dashboard-theme [class*="bg-[#060a0e]"],
+.doom-dashboard-theme [class*="bg-[#06090d]"],
+.doom-dashboard-theme [class*="bg-[#06090e]"],
+.doom-dashboard-theme [class*="bg-[#070b10]"],
+.doom-dashboard-theme [class*="bg-[#070c12]"],
+.doom-dashboard-theme [class*="bg-[#05080c]"],
 .doom-dashboard-theme [class*="bg-[#05090d]"],
 .doom-dashboard-theme [class*="bg-[#060a0f]"],
 .doom-dashboard-theme [class*="bg-[#091117]"],
+.doom-dashboard-theme [class*="bg-[#091118]"],
 .doom-dashboard-theme [class*="bg-[#0a1117]"],
 .doom-dashboard-theme [class*="bg-[#0d161d]"],
 .doom-dashboard-theme [class*="bg-[#0d161e]"],
+.doom-dashboard-theme [class*="bg-[#040d08]"],
+.doom-dashboard-theme [class*="bg-[#040c07]"],
 .doom-dashboard-theme [class*="bg-slate-950"],
 .doom-dashboard-theme [class*="bg-slate-900"],
-.doom-dashboard-theme [class*="bg-slate-800"] {
+.doom-dashboard-theme [class*="bg-slate-800"],
+.doom-dashboard-theme [class*="bg-[#f7f1df]"],
+.doom-dashboard-theme [class*="bg-[#f6efe0]"],
+.doom-dashboard-theme [class*="bg-[#eee4c8]"],
+.doom-dashboard-theme [class*="bg-[#ebe1c4]"] {
   background-color: var(--doom-bg-panel) !important;
+  background-image: none !important;
 }
 
 .doom-dashboard-theme [class*="bg-[#0f2429]"],
@@ -419,8 +434,10 @@ div[class*="rounded-full"][class*="blur-"] {
 .doom-dashboard-theme [class*="bg-[#0d1c24]"],
 .doom-dashboard-theme [class*="bg-[#142935]"],
 .doom-dashboard-theme [class*="bg-[#17140e]"],
-.doom-dashboard-theme [class*="bg-[#221c11]"] {
+.doom-dashboard-theme [class*="bg-[#221c11]"],
+.doom-dashboard-theme [class*="bg-slate-700"] {
   background-color: var(--doom-bg-elevated) !important;
+  background-image: none !important;
 }
 
 .doom-dashboard-theme [class*="bg-teal-"],
@@ -432,8 +449,10 @@ div[class*="rounded-full"][class*="blur-"] {
 .doom-dashboard-theme [class*="border-slate-"],
 .doom-dashboard-theme [class*="border-teal-"],
 .doom-dashboard-theme [class*="border-cyan-"],
-.doom-dashboard-theme [class*="border-emerald-"] {
-  border-color: rgba(16, 185, 129, 0.24) !important;
+.doom-dashboard-theme [class*="border-emerald-"],
+.doom-dashboard-theme [class*="border-amber-"],
+.doom-dashboard-theme [class*="border-rose-"] {
+  border-color: var(--doom-border) !important;
 }
 
 .doom-dashboard-theme [class*="text-white"],
@@ -446,7 +465,7 @@ div[class*="rounded-full"][class*="blur-"] {
 .doom-dashboard-theme [class*="text-slate-400"],
 .doom-dashboard-theme [class*="text-slate-500"],
 .doom-dashboard-theme [class*="text-slate-600"] {
-  color: var(--doom-text-muted) !important;
+  color: var(--doom-text-secondary) !important;
 }
 
 .doom-dashboard-theme [class*="text-teal-"],
@@ -454,7 +473,7 @@ div[class*="rounded-full"][class*="blur-"] {
 .doom-dashboard-theme [class*="text-emerald-"],
 .doom-dashboard-theme [class*="text-[#2dd4bf]"],
 .doom-dashboard-theme [class*="text-[#22d3ee]"] {
-  color: var(--doom-emerald-bright) !important;
+  color: var(--doom-accent-bright) !important;
 }
 
 .doom-dashboard-theme [class*="from-teal-"],
@@ -462,62 +481,65 @@ div[class*="rounded-full"][class*="blur-"] {
 .doom-dashboard-theme [class*="from-cyan-"],
 .doom-dashboard-theme [class*="to-teal-"] {
   --tw-gradient-from: #10b981 var(--tw-gradient-from-position) !important;
-  --tw-gradient-to: #059669 var(--tw-gradient-to-position) !important;
+  --tw-gradient-to: #065f46 var(--tw-gradient-to-position) !important;
   --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
 }
 
-/* Restore modern rounded geometry inside the Doom Dashboard */
-.doom-dashboard-theme [class*="rounded-full"] {
-  border-radius: 9999px !important;
-}
-.doom-dashboard-theme [class*="rounded-2xl"] {
-  border-radius: 1rem !important;
-}
-.doom-dashboard-theme [class*="rounded-xl"] {
-  border-radius: 0.75rem !important;
-}
-.doom-dashboard-theme [class*="rounded-lg"] {
-  border-radius: 0.5rem !important;
+/* Global sharp 0px geometry across the entire site — no rounded boxes anywhere */
+*,
+[class*="rounded-2xl"],
+[class*="rounded-xl"],
+[class*="rounded-lg"],
+[class*="rounded-md"],
+[class*="rounded-sm"],
+[class*="rounded-full"],
+[class*="rounded"] {
+  border-radius: 0 !important;
 }
 
-/* Sleek Doctor Doom tactical glass panels */
+/* Flat, sharp two-tone green panels — no cream leaks, no glassmorphism */
 .doom-dashboard-theme main [class*="p-5"][class*="border"],
 .doom-dashboard-theme aside [class*="p-5"][class*="border"],
 .doom-dashboard-theme aside [class*="p-3.5"][class*="border"] {
-  border-top: 2px solid rgba(52, 211, 153, 0.38) !important;
-  background: linear-gradient(145deg, rgba(10, 29, 18, 0.92), rgba(5, 16, 10, 0.96)) !important;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(52, 211, 153, 0.08) !important;
-  backdrop-filter: blur(12px);
+  border: 1px solid var(--doom-border) !important;
+  border-top: 2px solid var(--doom-border-strong) !important;
+  background: var(--doom-bg-panel) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-/* Header bar inside Doom Dashboard */
+/* Header bar inside Doom Dark Mode */
 .doom-dashboard-theme header {
-  background: rgba(4, 13, 8, 0.85) !important;
-  border-bottom: 1px solid rgba(16, 185, 129, 0.22) !important;
-  backdrop-filter: blur(16px) !important;
+  background: var(--doom-bg-deep) !important;
+  border-bottom: 1px solid var(--doom-border) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
-/* Custom emerald scrollbar */
+/* Custom green scrollbar */
 .doom-dashboard-theme ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 .doom-dashboard-theme ::-webkit-scrollbar-track {
-  background: #040d08;
+  background: #04100a;
 }
 .doom-dashboard-theme ::-webkit-scrollbar-thumb {
-  background: rgba(16, 185, 129, 0.35);
-  border-radius: 9999px;
+  background: #10b981;
+  border-radius: 0;
 }
 .doom-dashboard-theme ::-webkit-scrollbar-thumb:hover {
-  background: rgba(52, 211, 153, 0.6);
+  background: #34d399;
 }
 
-/* Optional Doom Green Dark Mode for OAuth modal when html[data-theme="doom-dark"] */
+/* Doom Dark Mode for OAuth modal when html[data-theme="doom-dark"] */
 html[data-theme="doom-dark"] #voiceguardian-auth-modal {
-  background: linear-gradient(145deg, rgba(10, 29, 18, 0.96), rgba(4, 13, 8, 0.98)) !important;
-  border-color: rgba(16, 185, 129, 0.35) !important;
+  background: linear-gradient(135deg, #06180f, #0d2e1d) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
   border-left-color: #10b981 !important;
+  box-shadow: none !important;
   color: #ecfdf5 !important;
 }
 html[data-theme="doom-dark"] #voiceguardian-auth-modal h2,
@@ -525,21 +547,27 @@ html[data-theme="doom-dark"] #voiceguardian-auth-modal p,
 html[data-theme="doom-dark"] #voiceguardian-auth-modal label {
   color: #ecfdf5 !important;
 }
+html[data-theme="doom-dark"] #voiceguardian-auth-modal input,
+html[data-theme="doom-dark"] #voiceguardian-auth-modal select {
+  background: #081e13 !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+  color: #ecfdf5 !important;
+}
 html[data-theme="doom-dark"] #voiceguardian-auth-modal button[type="submit"] {
   background: #10b981 !important;
   border-color: #10b981 !important;
-  color: #041109 !important;
+  color: #04100a !important;
 }
 html[data-theme="doom-dark"] #voiceguardian-auth-modal button[type="submit"]:hover {
   background: #34d399 !important;
   border-color: #34d399 !important;
 }
 
-/* Smooth entrance & hover polish for both Doom Dark and Cream forensic dashboards */
+/* Smooth entrance & crisp border hover for Doom Dark and Cream dashboards */
 @keyframes doomFadeUp {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -549,60 +577,51 @@ html[data-theme="doom-dark"] #voiceguardian-auth-modal button[type="submit"]:hov
 
 .doom-dashboard-theme main,
 .doom-cream-theme main {
-  animation: doomFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: doomFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .doom-dashboard-theme main [class*="p-5"][class*="border"],
 .doom-cream-theme main [class*="p-5"][class*="border"] {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .doom-dashboard-theme main [class*="p-5"][class*="border"]:hover {
-  transform: translateY(-2px);
-  border-color: rgba(52, 211, 153, 0.45) !important;
-  box-shadow: 0 16px 34px -12px rgba(16, 185, 129, 0.22) !important;
+  transform: none;
+  border-color: #34d399 !important;
+  box-shadow: none !important;
 }
 
 .doom-cream-theme main [class*="p-5"][class*="border"]:hover {
-  transform: translateY(-2px);
+  transform: none;
   border-color: rgba(154, 116, 41, 0.5) !important;
-  box-shadow: 0 16px 30px -14px rgba(52, 41, 25, 0.22) !important;
+  box-shadow: none !important;
 }
 
-.doom-cream-theme [class*="rounded-2xl"] {
-  border-radius: 1rem !important;
-}
-.doom-cream-theme [class*="rounded-xl"] {
-  border-radius: 0.75rem !important;
-}
-.doom-cream-theme [class*="rounded-lg"] {
-  border-radius: 0.5rem !important;
-}
+/* Keep square geometry in Cream mode too */
+.doom-cream-theme [class*="rounded-2xl"],
+.doom-cream-theme [class*="rounded-xl"],
+.doom-cream-theme [class*="rounded-lg"],
 .doom-cream-theme [class*="rounded-full"] {
-  border-radius: 9999px !important;
+  border-radius: 0 !important;
 }
 
 /* ============================================================================
-   RECORDED AUDIO FORENSICS — COHESIVE STUDIO REDESIGN (.rf-shell)
-   Works cleanly in BOTH Doom Green Dark Mode and Cream Throne Mode
+   RECORDED AUDIO FORENSICS — SHARP FORENSIC WORKSPACE (.rf-shell)
+   Works cleanly in BOTH Doom Dark Mode (obsidian zinc) and Cream Mode
    ============================================================================ */
 .rf-shell {
-  --rf-bg: #040c07;
-  --rf-surface: rgba(8, 24, 16, 0.92);
-  --rf-surface-elev: rgba(13, 35, 23, 0.95);
-  --rf-border: rgba(52, 211, 153, 0.2);
-  --rf-border-strong: rgba(52, 211, 153, 0.42);
+  --rf-bg: #04100a;
+  --rf-surface: #081e13;
+  --rf-surface-elev: #0e2e1e;
+  --rf-border: rgba(52, 211, 153, 0.24);
+  --rf-border-strong: rgba(52, 211, 153, 0.45);
   --rf-accent: #10b981;
   --rf-accent-bright: #34d399;
   --rf-ink: #ecfdf5;
-  --rf-muted: #7cb396;
+  --rf-muted: #a7f3d0;
   background-color: var(--rf-bg) !important;
-  background-image:
-    radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
-    radial-gradient(circle at 88% 100%, rgba(5, 150, 105, 0.1) 0%, transparent 45%),
-    linear-gradient(rgba(52, 211, 153, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(52, 211, 153, 0.03) 1px, transparent 1px) !important;
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px !important;
+  background-image: linear-gradient(135deg, #04100a 0%, #071e12 45%, #0f3822 100%) !important;
+  background-attachment: fixed !important;
   color: var(--rf-ink) !important;
 }
 
@@ -762,18 +781,19 @@ html[data-theme="doom-dark"] #voiceguardian-auth-modal button[type="submit"]:hov
 
 .rf-shell main > div:first-child,
 .rf-shell main > aside {
-  animation: rf-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: rf-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .rf-shell main > aside {
-  animation-delay: 0.08s;
+  animation-delay: 0.06s;
 }
 
 .rf-shell main [class*="rounded-2xl"][class*="border"],
 .rf-shell main [class*="rounded-xl"][class*="border"],
 .rf-shell.doom-cream-theme [class*="rounded-2xl"],
-.rf-shell.doom-cream-theme [class*="rounded-xl"] {
-  border-radius: 0.45rem !important;
+.rf-shell.doom-cream-theme [class*="rounded-xl"],
+.rf-shell [class*="rounded"] {
+  border-radius: 0 !important;
 }
 
 .rf-shell main [class*="h-2"][class*="rounded-full"] > div {
@@ -832,23 +852,20 @@ html[data-theme="doom-dark"] #voiceguardian-auth-modal button[type="submit"]:hov
 }
 
 html[data-theme="doom-dark"] .rf-recorded-bg {
-  background:
-    radial-gradient(circle at 12% 18%, rgba(52, 211, 153, 0.09), transparent 28rem),
-    radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.07), transparent 24rem),
-    #040c07;
+  background: linear-gradient(135deg, #04100a 0%, #071e12 45%, #0f3822 100%);
 }
 
 html[data-theme="doom-dark"] .rf-recorded-bg::before {
-  background: rgba(16, 185, 129, 0.1);
+  display: none;
 }
 
 html[data-theme="doom-dark"] .rf-recorded-bg::after {
-  background: rgba(52, 211, 153, 0.07);
+  display: none;
 }
 
 html[data-theme="doom-dark"] .rf-recorded-bg svg path {
-  stroke: #34d399;
-  filter: drop-shadow(0 0 10px rgba(52, 211, 153, 0.16));
+  stroke: #3f3f46;
+  filter: none;
 }
 
 /* Theme-aware footer. */
@@ -877,8 +894,8 @@ html[data-theme="doom-dark"] .rf-recorded-bg svg path {
 }
 
 .rf-shell.doom-dashboard-theme footer {
-  background: rgba(4, 12, 7, 0.96) !important;
-  color: #94c8ad !important;
-  border-top: 1px solid rgba(52, 211, 153, 0.16) !important;
+  background: #04100a !important;
+  color: #a7f3d0 !important;
+  border-top: 1px solid rgba(52, 211, 153, 0.24) !important;
 }
 
