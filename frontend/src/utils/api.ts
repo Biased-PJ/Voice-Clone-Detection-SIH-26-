@@ -1,7 +1,12 @@
 
+// Use the local FastAPI service during development; production can override this
+// with VITE_API_BASE_URL in the hosting dashboard.
+const DEFAULT_API_BASE_URL = (import.meta as any).env?.PROD
+  ? 'https://voice-clone-detection-sih-26.onrender.com'
+  : 'http://localhost:8000';
+
 export const API_BASE_URL = (
-  (import.meta as any).env?.VITE_API_BASE_URL ||
-  'https://voice-clone-detection-sih-26.onrender.com'
+  (import.meta as any).env?.VITE_API_BASE_URL || DEFAULT_API_BASE_URL
 ).replace(/\/+$/, '');
 
 export interface AnalyzeResponse {

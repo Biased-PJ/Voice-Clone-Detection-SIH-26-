@@ -10,17 +10,26 @@ import {
   LogIn,
   PanelLeftClose,
   History,
+  Home,
+  Info,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { UserProfile } from '../../types';
 import { getMyCalls } from '../../utils/api';
+import { useTheme } from '../../context/ThemeContext';
+
+const DOOM_URL =
+  (import.meta as any).env?.VITE_DOOM_URL ||
+  ((import.meta as any).env?.PROD ? '/?skipIntro=1' : 'http://localhost:5174/');
 
 export interface AppSidebarProps {
   isOpen: boolean;
   onClose: () => void;
-  activePage: 'dashboard' | 'live-analysis' | 'recorded-analysis' | 'call-intelligence' | 'landing';
+  activePage: 'dashboard' | 'live-analysis' | 'recorded-analysis' | 'call-intelligence' | 'landing' | 'about';
   activeTab?: string;
   onNavigate: (
-    view: 'dashboard' | 'live-analysis' | 'recorded-analysis' | 'call-intelligence' | 'landing',
+    view: 'dashboard' | 'live-analysis' | 'recorded-analysis' | 'call-intelligence' | 'landing' | 'about',
     tab?: string
   ) => void;
   user: UserProfile | null;
@@ -43,6 +52,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   isOverlay = true,
 }) => {
   const [callCount, setCallCount] = React.useState(0);
+  const { isDoomDark, toggleTheme } = useTheme();
 
   useEffect(() => {
     if (!authToken) { setCallCount(0); return; }
@@ -70,6 +80,13 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   if (!isOpen) return null;
 
   const navItems = [
+    {
+      id: 'doom-home',
+      name: 'Home (D.O.O.M.)',
+      icon: Home,
+      action: () => window.location.assign(DOOM_URL),
+      isActive: activePage === 'landing',
+    },
     {
       id: 'dashboard-overview',
       name: 'Dashboard Overview',
@@ -126,6 +143,14 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
       isActive: activePage === 'dashboard' && activeTab === 'History',
     },
     {
+      id: 'about-us',
+      name: 'About Us',
+      icon: Info,
+      action: () => onNavigate('about'),
+      isActive: activePage === 'about',
+    },
+
+    {
       id: 'settings',
       name: 'Settings',
       icon: Settings,
@@ -175,17 +200,15 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                   item.action();
                   if (isOverlay) onClose();
                 }}
-                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs transition-all flex items-center justify-between group cursor-pointer ${
-                  item.isActive
+                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs transition-all flex items-center justify-between group cursor-pointer ${item.isActive
                     ? 'bg-[#0f2429] text-[#22d3ee] font-semibold border border-teal-500/35 shadow-[0_0_18px_rgba(34,211,238,0.15)]'
                     : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/80 border border-transparent'
-                }`}
+                  }`}
               >
                 <div className="flex items-center gap-3">
                   <Icon
-                    className={`w-4 h-4 transition-colors ${
-                      item.isActive ? 'text-[#22d3ee]' : 'text-slate-400 group-hover:text-slate-200'
-                    }`}
+                    className={`w-4 h-4 transition-colors ${item.isActive ? 'text-[#22d3ee]' : 'text-slate-400 group-hover:text-slate-200'
+                      }`}
                   />
                   <span>{item.name}</span>
                 </div>
@@ -210,6 +233,21 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
       </div>
 
       <div className="pt-4 border-t border-slate-800/80 space-y-3 font-mono mt-6">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          className="w-full py-2 px-3 border border-slate-700 hover:border-teal-500/50 bg-slate-900/70 text-slate-200 text-xs font-semibold transition-colors flex items-center justify-between cursor-pointer"
+          title="Switch between Doom Dark and Cream mode"
+        >
+          <span className="flex items-center gap-2">
+            {isDoomDark ? <Sun className="w-3.5 h-3.5 text-teal-400" /> : <Moon className="w-3.5 h-3.5 text-amber-500" />}
+            <span>{isDoomDark ? 'Cream Mode' : 'Doom Dark'}</span>
+          </span>
+          <span className="text-[10px] uppercase tracking-wider text-slate-400">
+            {isDoomDark ? 'DARK' : 'LIGHT'}
+          </span>
+        </button>
+
         {user ? (
           <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 shadow-inner">
             <div className="flex items-center gap-2.5 overflow-hidden">

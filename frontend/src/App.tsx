@@ -5,13 +5,14 @@ import { AuthModal } from './components/AuthModal';
 import { LiveAnalysisPage } from './components/LiveAnalysisPage';
 import { RecordedAnalysisPage } from './components/RecordedAnalysisPage';
 import { CallIntelligencePage } from './components/CallIntelligencePage';
+import { AboutUsPage } from './components/AboutUsPage';
 import { Footer } from './components/Footer';
 import { ThemeProvider } from './context/ThemeContext';
 import { UserProfile } from './types';
 
 const DOOM_URL =
   (import.meta as any).env?.VITE_DOOM_URL ||
-  ((import.meta as any).env?.PROD ? '/?skipIntro=1' : 'http://localhost:5174/');
+  ((import.meta as any).env?.PROD ? '/?skipIntro=1' : 'http://localhost:5173/');
 
 const getNormalizedPath = () => {
   const stripped = window.location.pathname.replace(/^\/app(?=\/|$)/, '') || '/';
@@ -34,7 +35,7 @@ function AppContent() {
 
   const [authToken, setAuthToken] = useState<string | null>(() => sessionStorage.getItem('voiceguardian_token'));
 
-  const [currentView, setCurrentView] = useState<'dashboard' | 'landing' | 'live-analysis' | 'recorded-analysis' | 'call-intelligence'>(() => {
+  const [currentView, setCurrentView] = useState<'dashboard' | 'landing' | 'live-analysis' | 'recorded-analysis' | 'call-intelligence' | 'about'>(() => {
     const path = getNormalizedPath();
     return path === '/' ? 'recorded-analysis' : 'landing';
   });
@@ -68,7 +69,7 @@ function AppContent() {
     }
   }, [user]);
 
-  const handleNavigate = (view: 'dashboard' | 'live-analysis' | 'recorded-analysis' | 'call-intelligence' | 'landing', tab?: string) => {
+  const handleNavigate = (view: 'dashboard' | 'live-analysis' | 'recorded-analysis' | 'call-intelligence' | 'landing' | 'about', tab?: string) => {
     if (view === 'landing') {
       window.location.assign(DOOM_URL);
       return;
@@ -195,9 +196,16 @@ function AppContent() {
           onViewLanding={() => handleNavigate('landing')}
           onNavigate={handleNavigate}
         />
-      ) : user && currentView === 'dashboard' ? (
-        <Dashboard
+      ) : currentView === 'about' ? (
+        <AboutUsPage
           user={user}
+          authToken={authToken}
+          onNavigate={handleNavigate}
+          onBackToHome={() => window.location.assign(DOOM_URL)}
+        />
+      ) : currentView === 'dashboard' ? (
+        <Dashboard
+          user={user || { id: 'guest', name: 'Guest Analyst', email: 'guest@ravers.local', role: 'Guest Threat Analyst', provider: 'local' }}
           authToken={authToken}
           initialTab={dashboardTab}
           onSignOut={handleSignOut}
@@ -227,6 +235,7 @@ function AppContent() {
         onClose={() => setIsModalOpen(false)}
         initialMode={modalMode}
         initialCheckpoint={selectedCheckpoint}
+        authToken={authToken}
       />
 
       <AuthModal
