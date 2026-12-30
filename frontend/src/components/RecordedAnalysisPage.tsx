@@ -373,11 +373,10 @@ export const RecordedAnalysisPage: React.FC<RecordedAnalysisPageProps> = ({
 
   return (
     <div
-      className={`rf-shell ${
-        isDoomDark
-          ? 'doom-dashboard-theme bg-[#040c07] text-emerald-50 selection:bg-emerald-500/30 selection:text-emerald-200'
-          : 'doom-cream-theme bg-[#f6efe0] text-[#2b2113] selection:bg-[#c7a24b]/30 selection:text-[#2b2113]'
-      } min-h-screen flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative overflow-x-hidden transition-colors duration-300`}
+      className={`rf-shell ${isDoomDark
+        ? 'doom-dashboard-theme bg-[#040c07] text-emerald-50 selection:bg-emerald-500/30 selection:text-emerald-200'
+        : 'doom-cream-theme bg-[#f6efe0] text-[#2b2113] selection:bg-[#c7a24b]/30 selection:text-[#2b2113]'
+        } min-h-screen flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative overflow-x-hidden transition-colors duration-300`}
     >
       <PageBackground variant="recorded" />
 
@@ -422,7 +421,7 @@ export const RecordedAnalysisPage: React.FC<RecordedAnalysisPageProps> = ({
           }
         }}
         user={user}
-      authToken={authToken}
+        authToken={authToken}
         isOverlay={true}
       />
 
@@ -457,7 +456,7 @@ export const RecordedAnalysisPage: React.FC<RecordedAnalysisPageProps> = ({
             className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-300 hover:text-white text-xs font-mono transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Dashboard</span>
+            <span>Home Page</span>
           </button>
 
           <div className="h-4 w-px bg-slate-800 hidden sm:block" />
@@ -520,7 +519,7 @@ export const RecordedAnalysisPage: React.FC<RecordedAnalysisPageProps> = ({
             title="Download PDF Forensic Dossier"
           >
             <Download className="w-3.5 h-3.5 text-teal-400" />
-            <span>Dossier</span>
+            <span>Download</span>
           </button>
         </div>
       </header>

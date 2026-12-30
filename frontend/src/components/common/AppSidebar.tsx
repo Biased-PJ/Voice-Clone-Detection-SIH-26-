@@ -121,7 +121,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
       name: 'Call Intelligence',
       icon: BrainCircuit,
       badge: 'INTEL',
-      badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+      badgeColor: 'bg-amber-500/20 text-amber-700 border-amber-500/30',
       action: () => onNavigate('call-intelligence'),
       isActive:
         activePage === 'call-intelligence' ||
@@ -201,8 +201,8 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
                   if (isOverlay) onClose();
                 }}
                 className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs transition-all flex items-center justify-between group cursor-pointer ${item.isActive
-                    ? 'bg-[#0f2429] text-[#22d3ee] font-semibold border border-teal-500/35 shadow-[0_0_18px_rgba(34,211,238,0.15)]'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/80 border border-transparent'
+                  ? 'bg-[#0f2429] text-[#22d3ee] font-semibold border border-teal-500/35 shadow-[0_0_18px_rgba(34,211,238,0.15)]'
+                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900/80 border border-transparent'
                   }`}
               >
                 <div className="flex items-center gap-3">
