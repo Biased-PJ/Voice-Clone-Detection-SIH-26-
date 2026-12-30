@@ -26,11 +26,10 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
 
   return (
     <div
-      className={`${
-        isDoomDark
-          ? 'doom-dashboard-theme text-emerald-50'
-          : 'doom-cream-theme bg-[#f6efe0] text-[#2b2113]'
-      } min-h-screen flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative overflow-x-hidden transition-colors duration-300`}
+      className={`${isDoomDark
+        ? 'doom-dashboard-theme text-emerald-50'
+        : 'doom-cream-theme bg-[#f6efe0] text-[#2b2113]'
+        } min-h-screen flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative overflow-x-hidden transition-colors duration-300`}
     >
       <AppSidebar
         isOpen={isSidebarOpen}
@@ -85,7 +84,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 space-y-8">
         <section className="p-6 sm:p-8 border space-y-4">
           <div className="text-[11px] font-mono uppercase tracking-[0.2em] text-teal-400">
-            Smart India Hackathon 2026
+            {/* Smart India Hackathon 2026 */}
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold font-['Space_Grotesk'] tracking-tight">
             Built to detect synthetic voice clones before they cause harm.

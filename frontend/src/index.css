@@ -962,9 +962,21 @@ html[data-theme="doom-dark"] .rf-recorded-bg svg path {
   color: #8b6928;
 }
 
+.doom-dashboard-theme footer,
 .rf-shell.doom-dashboard-theme footer {
   background: #04100a !important;
+  background-image: none !important;
   color: #a7f3d0 !important;
   border-top: 1px solid rgba(52, 211, 153, 0.24) !important;
+}
+
+.doom-dashboard-theme footer button,
+.rf-shell.doom-dashboard-theme footer button {
+  color: #a7f3d0 !important;
+}
+
+.doom-dashboard-theme footer button:hover,
+.rf-shell.doom-dashboard-theme footer button:hover {
+  color: #ecfdf5 !important;
 }
 

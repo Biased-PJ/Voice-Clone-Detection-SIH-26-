@@ -86,7 +86,19 @@ function AppContent() {
       setDashboardTab(tab);
     }
     setCurrentView(view);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  React.useEffect(() => {
+    const onFooterNavigate = (e: Event) => {
+      const detail = (e as CustomEvent<{ view?: any; tab?: string }>).detail;
+      if (detail?.view) {
+        handleNavigate(detail.view, detail.tab);
+      }
+    };
+    window.addEventListener('doom-navigate', onFooterNavigate);
+    return () => window.removeEventListener('doom-navigate', onFooterNavigate);
+  });
 
   const [pendingAnalysis, setPendingAnalysis] = useState<{
     mode: 'mic' | 'upload' | 'demo';

@@ -369,6 +369,8 @@ def _local_scam_score(transcript: str) -> tuple[int, list[str]]:
     This function never calls an external API.
     """
     text = (transcript or "").lower().strip()
+    text = text.replace("\u2019", "'").replace("\u2018", "'")
+    text = re.sub(r"\s+", " ", text)
 
     if not text:
         return 0, []
@@ -387,6 +389,20 @@ def _local_scam_score(transcript: str) -> tuple[int, list[str]]:
         except re.error:
 
             continue
+
+    # High-risk multi-signal co-occurrence bonuses
+    has_cred = any("OTP" in r or "credential" in r for r in reasons)
+    has_urgency = any("urgency" in r for r in reasons)
+    has_money = any("money-transfer" in r or "payment" in r for r in reasons)
+    has_threat = any("threat" in r or "intimidation" in r for r in reasons)
+    has_secrecy = any("secrecy" in r or "access" in r for r in reasons)
+
+    if has_cred and has_urgency:
+        score += 12
+    if has_money and has_threat:
+        score += 12
+    if has_secrecy and (has_cred or has_money):
+        score += 10
 
     if len(reasons) >= 3:
         score += 10
@@ -469,7 +485,8 @@ def get_scam_score(transcript: str) -> dict:
         final_score = local_score
         source = "rules"
     else:
-        final_score = _clamp(max(local_score, gemini_score))
+        blended = int(round(0.45 * local_score + 0.55 * gemini_score))
+        final_score = _clamp(max(local_score, blended) if local_score >= 75 else blended)
         source = "rules+gemini"
 
     return {

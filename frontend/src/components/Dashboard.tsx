@@ -29,6 +29,8 @@ import {
   UploadCloud,
   AlertTriangle,
   X,
+  Sun,
+  Moon,
   ExternalLink,
   Activity,
   TrendingUp,
@@ -84,7 +86,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
   onNavigateCallIntelligence,
   initialTab,
 }) => {
-  const { isDoomDark } = useTheme();
+  const { isDoomDark, toggleTheme } = useTheme();
   const [activeTab, setActiveTab] = useState<string>(initialTab || 'Overview');
   const [selectedCallIdForIntel, setSelectedCallIdForIntel] = useState<string>('');
   const [userDropdownOpen, setUserDropdownOpen] = useState(false);
@@ -589,44 +591,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
       )}
 
-      <div className="relative z-20 bg-[#05080c]/90 border-b border-slate-800/80 px-4 sm:px-8 py-1.5 flex items-center justify-between text-[11px] font-mono text-slate-400 select-none overflow-x-auto backdrop-blur-md">
-        <div className="flex items-center gap-4 shrink-0">
-          <div className="flex items-center gap-2 text-teal-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-            <span className="font-semibold text-slate-200">NODE US-EAST-01 ACTIVE</span>
-          </div>
-          <span className="text-slate-600 hidden sm:inline">|</span>
-          <span className="hidden sm:inline">
-            Acoustic Engine: <strong className="text-slate-300">v3.8.4-PROD</strong>
-          </span>
-          <span className="text-slate-600 hidden md:inline">|</span>
-          <span className="hidden md:inline">
-            SIP Latency: <strong className="text-emerald-400">18 ms</strong>
-          </span>
-          <span className="text-slate-600 hidden lg:inline">|</span>
-          <span className="hidden lg:inline">
-            Acoustic Ingest: <strong className="text-cyan-400">96 kHz / 24-bit Lossless</strong>
-          </span>
-        </div>
-
-        <div className="flex items-center gap-3 shrink-0 ml-4">
-          <button
-            type="button"
-            onClick={() => setIsLiveStreaming(!isLiveStreaming)}
-            className={`flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider transition-colors cursor-pointer ${isLiveStreaming
-              ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-              : 'bg-slate-800 text-slate-400 border border-slate-700'
-              }`}
-          >
-            <span
-              className={`w-1.5 h-1.5 rounded-full ${isLiveStreaming ? 'bg-emerald-400' : 'bg-slate-500'
-                }`}
-            />
-            <span>{isLiveStreaming ? 'Live Stream Active' : 'Stream Paused'}</span>
-          </button>
-        </div>
-      </div>
-
       <header className="relative z-20 border-b border-slate-800/90 bg-[#080d12]/90 backdrop-blur-md sticky top-0 px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3 sm:gap-4">
           <div className="flex items-center gap-2.5 select-none">
@@ -666,6 +630,16 @@ export const Dashboard: React.FC<DashboardProps> = ({
         </div>
 
         <div className="flex items-center gap-3 sm:gap-4">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-700 hover:border-teal-400 text-xs font-mono transition-colors cursor-pointer"
+            title={isDoomDark ? 'Switch to Cream Mode' : 'Switch to Doom Dark Mode'}
+          >
+            {isDoomDark ? <Sun className="w-3.5 h-3.5 text-teal-400" /> : <Moon className="w-3.5 h-3.5 text-amber-600" />}
+            <span className="hidden sm:inline">{isDoomDark ? 'Cream' : 'Doom Dark'}</span>
+          </button>
+
           {activeTab !== 'Overview' && (
             <button
               type="button"

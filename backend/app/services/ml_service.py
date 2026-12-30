@@ -405,54 +405,50 @@ if ML_AVAILABLE:
 
         @staticmethod
         def _split_into_2s_clips(y):
+            """Trim silence and slice voiced audio into overlapping 2s windows."""
+            clip_len = int(CLIP_SEC * SR)
+            hop_len = max(1, clip_len // 2)  # 50% overlap for boundary artifacts
 
-            clip_len = int(
-                CLIP_SEC * SR
-            )
+            # Remove DC offset and trim leading/trailing silence
+            y = np.asarray(y, dtype=np.float32)
+            y = y - float(np.mean(y))
+            try:
+                y_trimmed, _ = librosa.effects.trim(y, top_db=28)
+                if y_trimmed.size >= SR // 2:
+                    y = y_trimmed
+            except Exception:
+                pass
 
             total_len = len(y)
-
             if total_len <= clip_len:
-
-                padded = np.zeros(
-                    clip_len,
-                    dtype=np.float32,
-                )
-
+                padded = np.zeros(clip_len, dtype=np.float32)
                 padded[:total_len] = y
-
-                return [padded]
+                return [padded], np.array([float(np.sqrt(np.mean(y * y)) + 1e-6)], dtype=np.float32)
 
             clips = []
+            energies = []
+            for start in range(0, total_len - clip_len + 1, hop_len):
+                seg = y[start : start + clip_len]
+                rms = float(np.sqrt(np.mean(seg * seg)))
+                clips.append(seg)
+                energies.append(rms)
 
-            n_full = total_len // clip_len
+            # Ensure the tail is covered
+            if (total_len - clip_len) % hop_len != 0:
+                seg = y[total_len - clip_len : total_len]
+                clips.append(seg)
+                energies.append(float(np.sqrt(np.mean(seg * seg))))
 
-            for i in range(n_full):
+            energies_arr = np.array(energies, dtype=np.float32)
+            # Filter out near-silent clips if at least one voiced clip exists
+            max_rms = float(energies_arr.max()) if energies_arr.size else 0.0
+            if max_rms > 0.0:
+                keep = energies_arr >= max(0.002, max_rms * 0.15)
+                if np.any(keep):
+                    clips = [c for c, k in zip(clips, keep) if k]
+                    energies_arr = energies_arr[keep]
 
-                start = i * clip_len
-
-                clips.append(
-                    y[
-                        start:
-                        start + clip_len
-                    ]
-                )
-
-            remainder = (
-                total_len
-                - n_full * clip_len
-            )
-
-            if remainder > 0:
-
-                clips.append(
-                    y[
-                        total_len - clip_len:
-                        total_len
-                    ]
-                )
-
-            return clips
+            return clips, energies_arr + 1e-6
 
         @staticmethod
         def _extract_features(clip):
@@ -495,7 +491,7 @@ if ML_AVAILABLE:
                     "Uploaded audio contained no samples."
                 )
 
-            clips = self._split_into_2s_clips(
+            clips, clip_energies = self._split_into_2s_clips(
                 y
             )
 
@@ -532,9 +528,13 @@ if ML_AVAILABLE:
                 1.0,
             )
 
-            avg_score = float(
-                clip_probs.mean()
-            )
+            # Energy-weighted mean blended with median for outlier robustness
+            weights = clip_energies / float(clip_energies.sum())
+            weighted_mean = float(np.sum(clip_probs * weights))
+            if clip_probs.size >= 4:
+                avg_score = float(0.70 * weighted_mean + 0.30 * float(np.median(clip_probs)))
+            else:
+                avg_score = weighted_mean
 
             if ENABLE_SELF_UPDATE:
 

@@ -1,6 +1,7 @@
 """Reliable local Whisper transcription for uploaded and browser-recorded audio."""
 import io
 import logging
+import os
 import shutil
 import subprocess
 import threading
@@ -23,7 +24,8 @@ def _get_model():
         try:
             from faster_whisper import WhisperModel
 
-            _model = WhisperModel("base", device="cpu", compute_type="int8")
+            model_size = os.getenv("WHISPER_MODEL", "base").strip() or "base"
+            _model = WhisperModel(model_size, device="cpu", compute_type="int8")
         except Exception as exc:
             logger.exception("faster-whisper model could not be loaded: %s", exc)
             return None
@@ -117,6 +119,11 @@ def _transcribe_waveform(model, waveform: np.ndarray, language: str, live_chunk:
     if waveform.size == 0 or not _audio_is_speech_candidate(waveform):
         return "[no speech detected]"
 
+    # Normalize quiet recordings for better Whisper accuracy
+    peak = float(np.max(np.abs(waveform)))
+    if 0.0 < peak < 0.85:
+        waveform = waveform * min(4.0, 0.85 / peak)
+
     requested = (language or "auto").strip().lower()
     whisper_language = None if requested in {"", "auto", "detect"} else requested[:2]
 
@@ -148,11 +155,13 @@ def _transcribe_waveform(model, waveform: np.ndarray, language: str, live_chunk:
             avg_logprob = float(getattr(segment, "avg_logprob", 0.0) or 0.0)
             compression = float(getattr(segment, "compression_ratio", 0.0) or 0.0)
 
-            if no_speech > 0.72:
+            if no_speech > 0.65:
                 continue
-            if avg_logprob < (-1.45 if live_chunk else -1.60):
+            if avg_logprob < (-1.40 if live_chunk else -1.55):
                 continue
             if compression > 2.4:
+                continue
+            if segment_text.lower().strip(".! ") in {"thank you", "thanks for watching", "subscribe", "bye"} and avg_logprob < -0.9:
                 continue
 
             accepted.append(segment_text)

@@ -80,6 +80,27 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       return;
     }
 
+    if (
+      (import.meta as any).env?.DEV &&
+      email.trim().toLowerCase() === 'admin@doom.local' &&
+      password === 'doom-dev-2026'
+    ) {
+      const devUser: UserProfile = {
+        id: 'dev-admin',
+        name: 'Dev Admin',
+        email: 'admin@doom.local',
+        provider: 'email',
+        role: 'admin',
+        isAdmin: true,
+      };
+      setSuccess('Dev admin passkey accepted. Entering local workspace...');
+      window.setTimeout(() => {
+        onSuccess(devUser, 'dev-local-token');
+        onClose();
+      }, 300);
+      return;
+    }
+
     setLoading(true);
     try {
       if (mode === 'signup') {
@@ -423,6 +444,27 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               )}
             </button>
           </form>
+
+          {(import.meta as any).env?.DEV && (
+            <button
+              type="button"
+              onClick={() => {
+                const devUser: UserProfile = {
+                  id: 'dev-admin',
+                  name: 'Dev Admin',
+                  email: 'admin@doom.local',
+                  provider: 'email',
+                  role: 'admin',
+                  isAdmin: true,
+                };
+                onSuccess(devUser, 'dev-local-token');
+                onClose();
+              }}
+              className="w-full mt-3 py-2 px-3 border border-dashed border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 text-[11px] font-mono uppercase tracking-wider transition-colors cursor-pointer"
+            >
+              Dev Admin Passkey (Local Only)
+            </button>
+          )}
 
           <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-center gap-2 text-[10.5px] font-mono text-slate-500 text-center">
             <Check className="w-3 h-3 text-teal-400" />

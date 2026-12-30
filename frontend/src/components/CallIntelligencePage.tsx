@@ -29,6 +29,8 @@ import {
   HelpCircle,
   Info,
   X,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { UserProfile, CallIntelligenceRecord, CaughtFlag, TranscriptItem } from '../types';
 import { getMyCalls, getCall } from '../utils/api';
@@ -100,7 +102,7 @@ export const CallIntelligencePage: React.FC<CallIntelligencePageProps> = ({
   onNavigate,
 }) => {
 
-  const { isDoomDark } = useTheme();
+  const { isDoomDark, toggleTheme } = useTheme();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [searchInput, setSearchInput] = useState(initialCallId);
   const [currentCallId, setCurrentCallId] = useState(initialCallId);
@@ -342,6 +344,16 @@ export const CallIntelligencePage: React.FC<CallIntelligencePageProps> = ({
               <span className="hidden sm:inline">Dashboard</span>
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-700 hover:border-teal-400 text-xs font-mono transition-colors cursor-pointer"
+            title={isDoomDark ? 'Switch to Cream Mode' : 'Switch to Doom Dark Mode'}
+          >
+            {isDoomDark ? <Sun className="w-3.5 h-3.5 text-teal-400" /> : <Moon className="w-3.5 h-3.5 text-amber-600" />}
+            <span className="hidden sm:inline">{isDoomDark ? 'Cream' : 'Doom Dark'}</span>
+          </button>
 
           {user && (
             <div className="flex items-center gap-2 pl-2 border-l border-slate-800">

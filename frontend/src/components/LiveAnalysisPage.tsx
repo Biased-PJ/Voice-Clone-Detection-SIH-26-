@@ -16,6 +16,8 @@ import {
   Check,
   PanelLeftOpen,
   PanelLeftClose,
+  Sun,
+  Moon,
 } from 'lucide-react';
 import { UserProfile } from '../types';
 import { PageBackground } from './backgrounds/PageBackground';
@@ -250,7 +252,7 @@ export const LiveAnalysisPage: React.FC<LiveAnalysisPageProps> = ({
   onNavigate,
   initialSource = 'mic',
 }) => {
-  const { isDoomDark } = useTheme();
+  const { isDoomDark, toggleTheme } = useTheme();
   const [currentScenario, setCurrentScenario] = useState<CallScenario>(initialSource);
   const [isCallActive, setIsCallActive] = useState(false);
   const [callDuration, setCallDuration] = useState(0);
@@ -994,6 +996,16 @@ export const LiveAnalysisPage: React.FC<LiveAnalysisPageProps> = ({
         </div>
 
         <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="flex items-center gap-1.5 px-3 py-1.5 border border-slate-700 hover:border-teal-400 text-xs font-mono transition-colors cursor-pointer"
+            title={isDoomDark ? 'Switch to Cream Mode' : 'Switch to Doom Dark Mode'}
+          >
+            {isDoomDark ? <Sun className="w-3.5 h-3.5 text-teal-400" /> : <Moon className="w-3.5 h-3.5 text-amber-600" />}
+            <span className="hidden sm:inline">{isDoomDark ? 'Cream' : 'Doom Dark'}</span>
+          </button>
+
           <div className="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs font-mono text-slate-300">
             {isCallActive ? (
               <span className="flex items-center gap-1.5">
