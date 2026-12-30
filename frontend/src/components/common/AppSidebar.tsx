@@ -14,6 +14,8 @@ import {
   Info,
   Sun,
   Moon,
+  User,
+  X,
 } from 'lucide-react';
 import { UserProfile } from '../../types';
 import { getMyCalls } from '../../utils/api';
@@ -52,6 +54,7 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
   isOverlay = true,
 }) => {
   const [callCount, setCallCount] = React.useState(0);
+  const [showProfileModal, setShowProfileModal] = React.useState(false);
   const { isDoomDark, toggleTheme } = useTheme();
 
   useEffect(() => {
@@ -249,35 +252,57 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
         </button>
 
         {user ? (
-          <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 shadow-inner">
-            <div className="flex items-center gap-2.5 overflow-hidden">
-              {user.avatar ? (
-                <img
-                  src={user.avatar}
-                  alt={userName}
-                  className="w-7 h-7 rounded-full border border-teal-500/40 object-cover shrink-0"
-                />
-              ) : (
-                <div className="w-7 h-7 rounded-full bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-300 text-xs font-bold shrink-0">
-                  {userName.charAt(0).toUpperCase()}
-                </div>
-              )}
-              <div className="truncate text-left">
-                <div className="text-xs font-semibold text-slate-200 truncate">{userName}</div>
-                <div className="text-[10px] text-slate-500 truncate">{user.email}</div>
-              </div>
-            </div>
+          <div className="space-y-2">
+            <button
+              type="button"
+              onClick={() => setShowProfileModal(true)}
+              className="w-full py-2 px-3 border border-slate-700 hover:border-teal-500/50 bg-slate-900/70 text-slate-200 text-xs font-semibold transition-colors flex items-center justify-between cursor-pointer"
+              title="View your profile"
+            >
+              <span className="flex items-center gap-2">
+                <User className="w-3.5 h-3.5 text-teal-400" />
+                <span>Profile</span>
+              </span>
+              <span className="text-[10px] uppercase tracking-wider text-slate-400">
+                {user.provider === 'google' ? 'GOOGLE' : 'EMAIL'}
+              </span>
+            </button>
 
-            {onSignOut && (
+            <div className="flex items-center justify-between p-2.5 bg-slate-900/80 border border-slate-800 shadow-inner">
               <button
                 type="button"
-                onClick={onSignOut}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
-                title="Sign out"
+                onClick={() => setShowProfileModal(true)}
+                className="flex items-center gap-2.5 overflow-hidden text-left cursor-pointer flex-1 min-w-0"
+                title="Open Profile"
               >
-                <LogOut className="w-3.5 h-3.5" />
+                {user.avatar ? (
+                  <img
+                    src={user.avatar}
+                    alt={userName}
+                    className="w-7 h-7 border border-teal-500/40 object-cover shrink-0"
+                  />
+                ) : (
+                  <div className="w-7 h-7 bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-300 text-xs font-bold shrink-0">
+                    {userName.charAt(0).toUpperCase()}
+                  </div>
+                )}
+                <div className="truncate text-left">
+                  <div className="text-xs font-semibold text-slate-200 truncate">{userName}</div>
+                  <div className="text-[10px] text-slate-500 truncate">{user.email}</div>
+                </div>
               </button>
-            )}
+
+              {onSignOut && (
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
+                  title="Sign out"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                </button>
+              )}
+            </div>
           </div>
         ) : onOpenAuth ? (
           <div className="space-y-1.5">
@@ -306,19 +331,110 @@ export const AppSidebar: React.FC<AppSidebarProps> = ({
     </div>
   );
 
-  if (isOverlay) {
-    return (
-      <div className="fixed inset-0 z-50 flex">
-        <div
-          className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
-          onClick={onClose}
-        />
-        <div className="relative z-10 animate-in slide-in-from-left duration-200 h-full shadow-2xl">
-          {content}
+  const profileModal = showProfileModal && user ? (
+    <div
+      className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/75"
+      onClick={() => setShowProfileModal(false)}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="w-full max-w-md border border-slate-700 bg-[#081e13] p-6 text-slate-200 font-mono space-y-5"
+      >
+        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-teal-400 font-bold">
+            <User className="w-4 h-4" />
+            <span>Operator Profile</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowProfileModal(false)}
+            className="p-1 text-slate-400 hover:text-white cursor-pointer"
+            aria-label="Close profile"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="flex items-center gap-3.5">
+          {user.avatar ? (
+            <img
+              src={user.avatar}
+              alt={userName}
+              className="w-12 h-12 border border-teal-500/40 object-cover shrink-0"
+            />
+          ) : (
+            <div className="w-12 h-12 bg-teal-500/20 border border-teal-500/40 flex items-center justify-center text-teal-300 text-lg font-bold shrink-0">
+              {userName.charAt(0).toUpperCase()}
+            </div>
+          )}
+          <div className="min-w-0">
+            <div className="text-sm font-bold text-white truncate">{userName}</div>
+            <div className="text-xs text-slate-400 truncate">{user.email}</div>
+          </div>
+        </div>
+
+        <div className="space-y-2 border-t border-b border-slate-800 py-3 text-xs">
+          <div className="flex items-center justify-between">
+            <span className="text-slate-400">Role</span>
+            <span className="text-slate-200 uppercase">{user.role || 'Analyst'}</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <span className="text-slate-400">Auth Provider</span>
+            <span className="text-teal-400 uppercase">{user.provider}</span>
+          </div>
+          <div className="flex items-center justify-between gap-4">
+            <span className="text-slate-400 shrink-0">User ID</span>
+            <span className="text-slate-300 truncate">{user.id}</span>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-end gap-2">
+          {onSignOut && (
+            <button
+              type="button"
+              onClick={() => {
+                setShowProfileModal(false);
+                onSignOut();
+              }}
+              className="px-4 py-2 border border-rose-500/40 bg-rose-500/10 text-rose-300 hover:bg-rose-500/20 text-xs font-semibold flex items-center gap-2 cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Sign Out</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setShowProfileModal(false)}
+            className="px-4 py-2 border border-slate-700 text-slate-200 hover:bg-slate-800 text-xs font-semibold cursor-pointer"
+          >
+            Close
+          </button>
         </div>
       </div>
+    </div>
+  ) : null;
+
+  if (isOverlay) {
+    return (
+      <>
+        <div className="fixed inset-0 z-50 flex">
+          <div
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
+            onClick={onClose}
+          />
+          <div className="relative z-10 animate-in slide-in-from-left duration-200 h-full shadow-2xl">
+            {content}
+          </div>
+        </div>
+        {profileModal}
+      </>
     );
   }
 
-  return content;
+  return (
+    <>
+      {content}
+      {profileModal}
+    </>
+  );
 };

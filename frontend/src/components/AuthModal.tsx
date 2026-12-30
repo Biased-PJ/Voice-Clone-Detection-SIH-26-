@@ -5,11 +5,13 @@ import { jwtDecode } from 'jwt-decode';
 import { UserProfile } from '../types';
 import { loginWithGoogle, loginWithEmail, registerWithEmail, getMe, getGoogleAuthStatus } from '../utils/api';
 import { HAS_GOOGLE_AUTH } from '../utils/config';
+import { supabase, HAS_SUPABASE_AUTH } from '../utils/supabase';
 
 interface AuthModalProps {
   isOpen: boolean;
   initialMode: 'login' | 'signup';
   reason?: string | null;
+  mandatory?: boolean;
   onClose: () => void;
 
   onSuccess: (user: UserProfile, token: string) => void;
@@ -25,6 +27,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   isOpen,
   initialMode = 'login',
   reason = null,
+  mandatory = false,
   onClose,
   onSuccess,
 }) => {
@@ -47,7 +50,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
       setSuccess(null);
       setGoogleBackendReady(null);
       if (HAS_GOOGLE_AUTH) {
-        getGoogleAuthStatus().then((status) => setGoogleBackendReady(status.configured)).catch(() => setGoogleBackendReady(false));
+        getGoogleAuthStatus()
+          .then((status) => setGoogleBackendReady(status.configured))
+          .catch(() => setGoogleBackendReady(null));
       }
     }
   }, [initialMode, isOpen]);
@@ -102,6 +107,30 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
   };
 
+  const handleSupabaseGoogleSignIn = async () => {
+    if (!supabase) {
+      setError('Supabase OAuth is not configured.');
+      return;
+    }
+    setError(null);
+    setGoogleLoading(true);
+    try {
+      const { error: oauthError } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin + window.location.pathname,
+        },
+      });
+      if (oauthError) {
+        setError(oauthError.message || 'Google OAuth failed.');
+        setGoogleLoading(false);
+      }
+    } catch (err: any) {
+      setError(err?.message || 'Google OAuth failed. Please try again.');
+      setGoogleLoading(false);
+    }
+  };
+
   const handleGoogleSuccess = async (credentialResponse: CredentialResponse) => {
     setError(null);
     if (!credentialResponse.credential) {
@@ -140,7 +169,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200"
-      onClick={onClose}
+      onClick={mandatory ? undefined : onClose}
     >
       <div
         id="voiceguardian-auth-modal"
@@ -150,13 +179,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-teal-400/50 to-transparent" />
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors focus:outline-none cursor-pointer"
-          aria-label="Close modal"
-        >
-          <X className="w-5 h-5" />
-        </button>
+        {!mandatory && (
+          <button
+            onClick={onClose}
+            className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/80 transition-colors focus:outline-none cursor-pointer"
+            aria-label="Close modal"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        )}
 
         <>
           <div className="text-center mb-5">
@@ -214,9 +245,33 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </div>
 
           <div className="w-full flex justify-center [&>div]:w-full">
-            {!HAS_GOOGLE_AUTH || googleBackendReady === false ? (
-              <div className="w-full py-2.5 rounded-xl border border-dashed border-slate-700 text-center text-[11px] text-slate-500">
-                Google sign-in isn't fully configured — set VITE_GOOGLE_CLIENT_ID in the frontend and GOOGLE_CLIENT_ID in the backend, then restart both services.
+            {HAS_SUPABASE_AUTH ? (
+              <button
+                type="button"
+                onClick={handleSupabaseGoogleSignIn}
+                disabled={googleLoading}
+                className="w-full py-2.5 px-4 border border-slate-700 bg-white text-slate-900 hover:bg-slate-100 text-xs font-semibold flex items-center justify-center gap-2.5 transition-colors cursor-pointer disabled:opacity-60"
+              >
+                {googleLoading ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-slate-500 border-t-transparent animate-spin" />
+                    <span>Redirecting to Google…</span>
+                  </>
+                ) : (
+                  <>
+                    <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                      <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+                      <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+                      <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+                      <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+                    </svg>
+                    <span>{mode === 'login' ? 'Continue with Google' : 'Sign up with Google'}</span>
+                  </>
+                )}
+              </button>
+            ) : !HAS_GOOGLE_AUTH || googleBackendReady === false ? (
+              <div className="w-full py-2.5 px-3 border border-dashed border-slate-700 text-center text-[11px] text-slate-400">
+                Supabase OAuth isn&apos;t configured — set <code className="text-slate-200">VITE_SUPABASE_URL</code> &amp; <code className="text-slate-200">VITE_SUPABASE_ANON_KEY</code> in <code className="text-slate-200">frontend/.env</code> and <code className="text-slate-200">SUPABASE_URL</code> &amp; <code className="text-slate-200">SUPABASE_ANON_KEY</code> in <code className="text-slate-200">backend/.env</code>.
               </div>
             ) : googleLoading ? (
               <div className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white text-slate-800 text-xs font-semibold">

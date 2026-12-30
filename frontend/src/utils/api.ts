@@ -62,6 +62,20 @@ export async function loginWithGoogle(credential: string): Promise<{ access_toke
   return handle(res);
 }
 
+export async function getSupabaseAuthStatus(): Promise<{ configured: boolean }> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/auth/supabase/status`);
+  return handle<{ configured: boolean }>(res);
+}
+
+export async function loginWithSupabase(accessToken: string): Promise<{ access_token: string }> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/auth/supabase`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ access_token: accessToken }),
+  });
+  return handle(res);
+}
+
 export async function registerWithEmail(name: string, email: string, password: string) {
   const res = await fetch(`${API_BASE_URL}/api/v1/auth/register`, {
     method: 'POST',

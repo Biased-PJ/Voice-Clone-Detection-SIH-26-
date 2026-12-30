@@ -9,6 +9,8 @@ import { AboutUsPage } from './components/AboutUsPage';
 import { Footer } from './components/Footer';
 import { ThemeProvider } from './context/ThemeContext';
 import { UserProfile } from './types';
+import { supabase } from './utils/supabase';
+import { loginWithSupabase, getMe } from './utils/api';
 
 const DOOM_URL =
   (import.meta as any).env?.VITE_DOOM_URL ||
@@ -74,6 +76,12 @@ function AppContent() {
       window.location.assign(DOOM_URL);
       return;
     }
+    if (!user || !authToken) {
+      setAuthReason('Authentication is required to access this workspace.');
+      setAuthMode('login');
+      setAuthModalOpen(true);
+      return;
+    }
     if (tab) {
       setDashboardTab(tab);
     }
@@ -92,7 +100,60 @@ function AppContent() {
     setAuthModalOpen(true);
   };
 
+  React.useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+
+    const exchangeSupabaseSession = async (sbAccessToken: string, sbUserMeta?: any) => {
+      try {
+        const { access_token } = await loginWithSupabase(sbAccessToken);
+        const me = await getMe(access_token);
+        if (!active) return;
+
+        const authenticatedUser: UserProfile = {
+          id: me.user_id,
+          name: me.name,
+          email: me.email,
+          avatar: sbUserMeta?.avatar_url || sbUserMeta?.picture,
+          provider: 'google',
+          role: me.role,
+          isAdmin: me.role === 'admin',
+        };
+        handleAuthSuccess(authenticatedUser, access_token);
+
+        if (window.location.hash.includes('access_token') || window.location.search.includes('code=')) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      } catch (err: any) {
+        if (!active) return;
+        setAuthReason(err?.message || 'Supabase OAuth sign-in failed. Please try again.');
+        setAuthMode('login');
+        setAuthModalOpen(true);
+      }
+    };
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session?.access_token && !sessionStorage.getItem('voiceguardian_token')) {
+        exchangeSupabaseSession(data.session.access_token, data.session.user?.user_metadata);
+      }
+    });
+
+    const { data: subscription } = supabase.auth.onAuthStateChange((event, session) => {
+      if ((event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') && session?.access_token) {
+        if (!sessionStorage.getItem('voiceguardian_token')) {
+          exchangeSupabaseSession(session.access_token, session.user?.user_metadata);
+        }
+      }
+    });
+
+    return () => {
+      active = false;
+      subscription.subscription.unsubscribe();
+    };
+  }, []);
+
   const handleSignOut = () => {
+    supabase?.auth.signOut().catch(() => {});
     localStorage.removeItem('voiceguardian_user');
     sessionStorage.removeItem('voiceguardian_token');
     setUser(null);
@@ -169,9 +230,20 @@ function AppContent() {
     setIsModalOpen(true);
   };
 
+  const isAuthenticated = Boolean(user && authToken);
+
   return (
     <>
-      {currentView === 'live-analysis' ? (
+      {!isAuthenticated ? (
+        <div className="doom-dashboard-theme min-h-screen flex items-center justify-center bg-[#04100a] text-emerald-50 font-['Plus_Jakarta_Sans',sans-serif]">
+          <div className="text-center space-y-3 p-8">
+            <h1 className="text-3xl font-black tracking-[0.2em]">D.O.O.M.</h1>
+            <p className="text-xs font-mono uppercase tracking-widest text-emerald-300/80">
+              Authentication Required
+            </p>
+          </div>
+        </div>
+      ) : currentView === 'live-analysis' ? (
         <LiveAnalysisPage
           user={user}
           authToken={authToken}
@@ -239,10 +311,17 @@ function AppContent() {
       />
 
       <AuthModal
-        isOpen={authModalOpen}
+        isOpen={!isAuthenticated || authModalOpen}
         initialMode={authMode}
-        reason={authReason}
+        reason={
+          authReason ||
+          (!isAuthenticated
+            ? 'Sign in or create an account to access Recorded Audio Forensics and BattleWorld.'
+            : null)
+        }
+        mandatory={!isAuthenticated}
         onClose={() => {
+          if (!isAuthenticated) return;
           setAuthModalOpen(false);
           setAuthReason(null);
         }}

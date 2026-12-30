@@ -1,4 +1,8 @@
+import asyncio
+import json
 import os
+import urllib.error
+import urllib.request
 import uuid
 
 from fastapi import APIRouter, HTTPException, Depends
@@ -9,6 +13,7 @@ from app.schemas import (
     UserRegisterRequest,
     UserLoginRequest,
     GoogleAuthRequest,
+    SupabaseAuthRequest,
     TokenResponse,
     UserResponse,
 )
@@ -119,6 +124,84 @@ async def google_auth(payload: GoogleAuthRequest):
 
         await db["users"].update_one({"email": email}, {"$set": {"role": "admin"}})
         user["role"] = "admin"
+
+    token = create_access_token(user["user_id"])
+    return {"access_token": token}
+
+@router.get("/api/v1/auth/supabase/status")
+async def supabase_auth_status():
+    """Non-secret readiness check for Supabase OAuth integration."""
+    supabase_url = os.getenv("SUPABASE_URL", "").strip()
+    supabase_anon_key = os.getenv("SUPABASE_ANON_KEY", "").strip()
+    return {
+        "configured": bool(supabase_url and supabase_anon_key),
+        "url_configured": bool(supabase_url),
+        "anon_key_configured": bool(supabase_anon_key),
+    }
+
+def _fetch_supabase_user(supabase_url: str, supabase_anon_key: str, access_token: str) -> dict:
+    req = urllib.request.Request(
+        f"{supabase_url.rstrip('/')}/auth/v1/user",
+        headers={
+            "Authorization": f"Bearer {access_token}",
+            "apikey": supabase_anon_key,
+        },
+        method="GET",
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+@router.post("/api/v1/auth/supabase", response_model=TokenResponse)
+async def supabase_auth(payload: SupabaseAuthRequest):
+    """
+    Verify a Supabase session access_token against Supabase /auth/v1/user,
+    find-or-create the user in MongoDB, and return our own backend JWT.
+    """
+    supabase_url = os.getenv("SUPABASE_URL", "").strip()
+    supabase_anon_key = os.getenv("SUPABASE_ANON_KEY", "").strip()
+    if not supabase_url or not supabase_anon_key:
+        raise HTTPException(
+            status_code=500,
+            detail="SUPABASE_URL and SUPABASE_ANON_KEY must be configured on the backend",
+        )
+
+    try:
+        sb_user = await asyncio.to_thread(
+            _fetch_supabase_user, supabase_url, supabase_anon_key, payload.access_token
+        )
+    except urllib.error.HTTPError as exc:
+        raise HTTPException(status_code=401, detail=f"Invalid Supabase session token ({exc.code})")
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"Failed to verify Supabase token: {exc}")
+
+    email = (sb_user.get("email") or "").strip().lower()
+    if not email:
+        raise HTTPException(status_code=401, detail="Supabase user record had no email")
+
+    meta = sb_user.get("user_metadata") or {}
+    name = meta.get("full_name") or meta.get("name") or email.split("@")[0]
+    avatar = meta.get("avatar_url") or meta.get("picture")
+
+    user = await db["users"].find_one({"email": email})
+    if not user:
+        user = {
+            "user_id": str(uuid.uuid4()),
+            "name": name,
+            "email": email,
+            "avatar": avatar,
+            "provider": "google",
+            "role": _role_for(email),
+        }
+        await db["users"].insert_one(user)
+    else:
+        updates = {}
+        if avatar and not user.get("avatar"):
+            updates["avatar"] = avatar
+        if user.get("role") != "admin" and _role_for(email) == "admin":
+            updates["role"] = "admin"
+            user["role"] = "admin"
+        if updates:
+            await db["users"].update_one({"email": email}, {"$set": updates})
 
     token = create_access_token(user["user_id"])
     return {"access_token": token}
