@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Lock, Mail, User, Shield, Check, Eye, EyeOff, Sparkles, AlertCircle } from 'lucide-react';
+import { X, Lock, Mail, User, Shield, Check, Eye, EyeOff, Sparkles, AlertCircle, ArrowLeft } from 'lucide-react';
 import { GoogleLogin, CredentialResponse } from '@react-oauth/google';
 import { jwtDecode } from 'jwt-decode';
 import { UserProfile } from '../types';
@@ -13,6 +13,7 @@ interface AuthModalProps {
   reason?: string | null;
   mandatory?: boolean;
   onClose: () => void;
+  onBackToHome?: () => void;
 
   onSuccess: (user: UserProfile, token: string) => void;
 }
@@ -29,6 +30,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
   reason = null,
   mandatory = false,
   onClose,
+  onBackToHome,
   onSuccess,
 }) => {
   const [mode, setMode] = useState<'login' | 'signup'>(initialMode);
@@ -189,6 +191,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </button>
         )}
 
+        {onBackToHome && (
+          <button
+            type="button"
+            onClick={onBackToHome}
+            className="mb-4 inline-flex items-center gap-1.5 text-xs font-mono text-slate-400 hover:text-white transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Back to Home</span>
+          </button>
+        )}
+
         <>
           <div className="text-center mb-5">
             {/* <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-400 text-[11px] font-mono mb-2.5">
@@ -196,22 +209,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               <span>RAVERS CLEARANCE</span>
             </div> */}
             <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-              {mode === 'login' ? 'Enter BattleWorld' : 'Create Account'}
+              {mode === 'login' ? 'Sign In to D.O.O.M.' : 'Create Account'}
             </h2>
             <p className="text-xs text-slate-400 mt-1">
               {mode === 'login'
-                ? 'Sign in to access acoustic forensics and threat reports'
-                : 'Get instant access to real-time voice defense tools'}
+                ? 'Access voice threat intelligence and audio forensics'
+                : 'Create an account to analyze live and recorded audio'}
             </p>
           </div>
 
           {reason && (
-            <div className="mb-4 p-3 rounded-xl bg-teal-500/10 border border-teal-500/30 flex items-start gap-2.5 text-left">
+            <div className="mb-4 p-3 bg-teal-500/10 border border-teal-500/30 flex items-start gap-2.5 text-left">
               <AlertCircle className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
-              <div className="text-xs text-teal-200">
-                <span className="font-semibold block text-white">Authentication Required</span>
-                {reason}
-              </div>
+              <div className="text-xs text-teal-200">{reason}</div>
             </div>
           )}
 

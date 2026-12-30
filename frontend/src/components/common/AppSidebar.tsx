@@ -23,7 +23,7 @@ import { useTheme } from '../../context/ThemeContext';
 
 const DOOM_URL =
   (import.meta as any).env?.VITE_DOOM_URL ||
-  ((import.meta as any).env?.PROD ? '/?skipIntro=1' : 'http://localhost:5174/');
+  ((import.meta as any).env?.PROD ? '/?skipIntro=1' : 'http://localhost:5173/?skipIntro=1');
 
 export interface AppSidebarProps {
   isOpen: boolean;

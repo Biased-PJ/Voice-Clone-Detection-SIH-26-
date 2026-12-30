@@ -23,6 +23,7 @@ import { CallerPitchWaveform } from './live-analysis/CallerPitchWaveform';
 import { AppSidebar } from './common/AppSidebar';
 import { startCallSession, endCallSession, createLiveAnalysisSocket, AnalyzeResponse } from '../utils/api';
 import { Footer } from './Footer';
+import { useTheme } from '../context/ThemeContext';
 
 interface LiveAnalysisPageProps {
   user: UserProfile | null;
@@ -249,6 +250,7 @@ export const LiveAnalysisPage: React.FC<LiveAnalysisPageProps> = ({
   onNavigate,
   initialSource = 'mic',
 }) => {
+  const { isDoomDark } = useTheme();
   const [currentScenario, setCurrentScenario] = useState<CallScenario>(initialSource);
   const [isCallActive, setIsCallActive] = useState(false);
   const [callDuration, setCallDuration] = useState(0);
@@ -796,7 +798,13 @@ export const LiveAnalysisPage: React.FC<LiveAnalysisPageProps> = ({
   };
 
   return (
-    <div className="doom-dashboard-theme min-h-screen bg-[#040d08] text-emerald-50 flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative overflow-x-hidden selection:bg-emerald-500/30 selection:text-emerald-200">
+    <div
+      className={`${
+        isDoomDark
+          ? 'doom-dashboard-theme bg-[#04100a] text-emerald-50 selection:bg-emerald-500/30 selection:text-emerald-200'
+          : 'doom-cream-theme bg-[#f6efe0] text-[#2b2113] selection:bg-[#c7a24b]/30 selection:text-[#2b2113]'
+      } min-h-screen flex flex-col font-['Plus_Jakarta_Sans',sans-serif] relative overflow-x-hidden transition-colors duration-300`}
+    >
       <PageBackground variant="live" />
 
       {showStartConfirmation && (

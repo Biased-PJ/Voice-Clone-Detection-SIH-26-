@@ -25,6 +25,7 @@ import { analyzeAudioFile } from '../utils/audioAnalyzer';
 import { analyzeAudio as analyzeAudioBackend } from '../utils/api';
 import { generatePdfReport } from '../utils/pdfGenerator';
 import { Footer } from './Footer';
+import { useTheme } from '../context/ThemeContext';
 
 interface RecordedAnalysisPageProps {
   user: UserProfile | null;
@@ -339,37 +340,7 @@ export const RecordedAnalysisPage: React.FC<RecordedAnalysisPageProps> = ({
     generatePdfReport(dummyResult);
   };
 
-  const [isDoomDark, setIsDoomDark] = useState<boolean>(() => {
-    try {
-      const savedMode = localStorage.getItem('doom_theme') || 'cream';
-      if (savedMode === 'doom-dark') {
-        document.documentElement.setAttribute('data-theme', 'doom-dark');
-      } else {
-        document.documentElement.removeAttribute('data-theme');
-      }
-      return savedMode === 'doom-dark';
-    } catch {
-      return true;
-    }
-  });
-
-  const toggleDoomTheme = () => {
-    setIsDoomDark((prev) => {
-      const next = !prev;
-      const mode = next ? 'doom-dark' : 'cream';
-      try {
-        localStorage.setItem('doom_theme', mode);
-      } catch {
-        // Ignore storage errors
-      }
-      if (next) {
-        document.documentElement.setAttribute('data-theme', 'doom-dark');
-      } else {
-        document.documentElement.removeAttribute('data-theme');
-      }
-      return next;
-    });
-  };
+  const { isDoomDark, toggleTheme: toggleDoomTheme } = useTheme();
 
   return (
     <div

@@ -476,6 +476,31 @@ div[class*="rounded-full"][class*="blur-"] {
   color: var(--doom-accent-bright) !important;
 }
 
+/* Fix dark/ink text colors that would be unreadable on Doom Dark green background */
+.doom-dashboard-theme [class*="text-slate-700"],
+.doom-dashboard-theme [class*="text-slate-800"],
+.doom-dashboard-theme [class*="text-slate-900"],
+.doom-dashboard-theme [class*="text-[#2b2113]"],
+.doom-dashboard-theme [class*="text-[#342919]"],
+.doom-dashboard-theme [class*="text-[#3d321f]"],
+.doom-dashboard-theme [class*="text-[#5f4c2c]"],
+.doom-dashboard-theme [class*="text-[#74684f]"] {
+  color: var(--doom-text-primary) !important;
+}
+
+.doom-dashboard-theme input,
+.doom-dashboard-theme select,
+.doom-dashboard-theme textarea {
+  background-color: var(--doom-bg-panel) !important;
+  border-color: var(--doom-border) !important;
+  color: var(--doom-text-primary) !important;
+}
+
+.doom-dashboard-theme input::placeholder,
+.doom-dashboard-theme textarea::placeholder {
+  color: rgba(167, 243, 208, 0.55) !important;
+}
+
 .doom-dashboard-theme [class*="from-teal-"],
 .doom-dashboard-theme [class*="to-cyan-"],
 .doom-dashboard-theme [class*="from-cyan-"],
@@ -603,6 +628,50 @@ html[data-theme="doom-dark"] #voiceguardian-auth-modal button[type="submit"]:hov
 .doom-cream-theme [class*="rounded-lg"],
 .doom-cream-theme [class*="rounded-full"] {
   border-radius: 0 !important;
+}
+
+/* Cream mode typography & status contrast fixes (prevents washed-out light pastel text on cream) */
+.doom-cream-theme {
+  background-color: #f6efe0 !important;
+  background-image: none !important;
+  color: #2b2113 !important;
+}
+
+.doom-cream-theme [class*="text-emerald-"],
+.doom-cream-theme [class*="text-teal-"],
+.doom-cream-theme [class*="text-cyan-"] {
+  color: #7c5c1e !important;
+}
+
+.doom-cream-theme [class*="text-amber-"] {
+  color: #92400e !important;
+}
+
+.doom-cream-theme [class*="text-rose-"] {
+  color: #9f1239 !important;
+}
+
+.doom-cream-theme [class*="bg-rose-"] {
+  background-color: rgba(159, 18, 57, 0.1) !important;
+  border-color: rgba(159, 18, 57, 0.3) !important;
+}
+
+.doom-cream-theme [class*="bg-amber-"] {
+  background-color: rgba(146, 64, 14, 0.1) !important;
+  border-color: rgba(146, 64, 14, 0.3) !important;
+}
+
+.doom-cream-theme input,
+.doom-cream-theme select,
+.doom-cream-theme textarea {
+  background-color: #fffcf2 !important;
+  border-color: rgba(128, 98, 43, 0.35) !important;
+  color: #2b2113 !important;
+}
+
+.doom-cream-theme input::placeholder,
+.doom-cream-theme textarea::placeholder {
+  color: #8a7b5d !important;
 }
 
 /* ============================================================================

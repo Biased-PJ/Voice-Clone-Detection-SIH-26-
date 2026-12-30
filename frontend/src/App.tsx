@@ -14,7 +14,7 @@ import { loginWithSupabase, getMe } from './utils/api';
 
 const DOOM_URL =
   (import.meta as any).env?.VITE_DOOM_URL ||
-  ((import.meta as any).env?.PROD ? '/?skipIntro=1' : 'http://localhost:5173/');
+  ((import.meta as any).env?.PROD ? '/?skipIntro=1' : 'http://localhost:5173/?skipIntro=1');
 
 const getNormalizedPath = () => {
   const stripped = window.location.pathname.replace(/^\/app(?=\/|$)/, '') || '/';
@@ -65,7 +65,7 @@ function AppContent() {
       setCurrentView('recorded-analysis');
       if (!user) {
         setAuthMode('login');
-        setAuthReason('Sign in to enter BattleWorld.');
+        setAuthReason(null);
         setAuthModalOpen(true);
       }
     }
@@ -313,13 +313,9 @@ function AppContent() {
       <AuthModal
         isOpen={!isAuthenticated || authModalOpen}
         initialMode={authMode}
-        reason={
-          authReason ||
-          (!isAuthenticated
-            ? 'Sign in or create an account to access Recorded Audio Forensics and BattleWorld.'
-            : null)
-        }
+        reason={authReason}
         mandatory={!isAuthenticated}
+        onBackToHome={() => window.location.assign(DOOM_URL)}
         onClose={() => {
           if (!isAuthenticated) return;
           setAuthModalOpen(false);
