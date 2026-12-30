@@ -980,3 +980,89 @@ html[data-theme="doom-dark"] .rf-recorded-bg svg path {
   color: #ecfdf5 !important;
 }
 
+/* ============================================================================
+   MOBILE PERFORMANCE & UI/UX OPTIMIZATIONS
+   Eliminates scroll jank, horizontal overflow, and heavy GPU blur on phones.
+   ============================================================================ */
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  body,
+  .doom-dashboard-theme,
+  .rf-shell {
+    background-attachment: scroll !important;
+  }
+
+  /* Kill expensive GPU blur & backdrop-filter on mobile */
+  [class*="backdrop-blur"],
+  [class*="blur-["],
+  header,
+  footer,
+  .rf-shell header,
+  .rf-shell footer,
+  .rf-shell main section,
+  .rf-shell main [class*="border"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    filter: none !important;
+  }
+
+  /* Hide decorative large blurred orbs on small screens */
+  div[class*="blur-["] {
+    display: none !important;
+  }
+
+  /* Compact, phone-friendly header and content spacing */
+  header {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    gap: 0.5rem !important;
+    flex-wrap: wrap !important;
+  }
+
+  main {
+    padding: 0.75rem !important;
+    gap: 0.875rem !important;
+  }
+
+  main [class*="p-5"],
+  main [class*="p-6"],
+  main [class*="p-8"] {
+    padding: 0.875rem !important;
+  }
+
+  /* Prevent tables / code / wide flex rows from breaking phone width */
+  main table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Comfortable tap targets for mobile buttons */
+  button,
+  a[role="button"] {
+    touch-action: manipulation;
+  }
+
+  footer {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

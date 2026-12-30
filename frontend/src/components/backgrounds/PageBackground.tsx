@@ -51,11 +51,11 @@ const DashboardBg: React.FC = () => (
     />
     <div
       aria-hidden="true"
-      className="absolute -top-32 left-1/3 w-[520px] h-[520px] rounded-full bg-teal-500/10 blur-[130px]"
+      className="hidden sm:block absolute -top-32 left-1/3 w-[520px] h-[520px] rounded-full bg-teal-500/10 blur-[130px]"
     />
     <div
       aria-hidden="true"
-      className="absolute bottom-0 right-0 w-[420px] h-[420px] rounded-full bg-cyan-500/10 blur-[120px]"
+      className="hidden sm:block absolute bottom-0 right-0 w-[420px] h-[420px] rounded-full bg-cyan-500/10 blur-[120px]"
     />
   </div>
 );
@@ -86,18 +86,18 @@ const RecordedBg: React.FC = () => (
   <div aria-hidden="true" className="rf-recorded-bg pointer-events-none fixed inset-0 z-0 overflow-hidden">
     <div
       aria-hidden="true"
-      className="absolute top-1/4 -left-20 w-[520px] h-[520px] rounded-full bg-[#c7a24b]/[0.16] blur-[130px]"
+      className="hidden sm:block absolute top-1/4 -left-20 w-[520px] h-[520px] rounded-full bg-[#c7a24b]/[0.16] blur-[130px]"
       style={{ animation: 'pb-drift 14s ease-in-out infinite' }}
     />
     <div
       aria-hidden="true"
-      className="absolute bottom-0 right-0 w-[460px] h-[460px] rounded-full bg-[#a78b4d]/[0.14] blur-[130px]"
+      className="hidden sm:block absolute bottom-0 right-0 w-[460px] h-[460px] rounded-full bg-[#a78b4d]/[0.14] blur-[130px]"
       style={{ animation: 'pb-drift 18s ease-in-out infinite reverse' }}
     />
     <svg
       viewBox="0 0 1600 400"
       preserveAspectRatio="none"
-      className="absolute inset-x-0 bottom-0 w-[130%] h-1/2 opacity-70"
+      className="hidden sm:block absolute inset-x-0 bottom-0 w-[130%] h-1/2 opacity-70"
       style={{ animation: 'pb-ribbon 22s ease-in-out infinite alternate' }}
     >
       <path
