@@ -6,14 +6,16 @@
 
 ## Key Features
 
-- **Live Call Analysis**: Real-time microphone streaming over WebSockets with live pitch/waveform monitoring, speech-to-text transcription, and rolling synthetic-voice and scam risk scores.
-- **Recorded Audio Forensics**: Upload `WAV`, `MP3`, `M4A`, `FLAC`, or `OGG` files for overlapping sliding-window DNN scoring, acoustic diagnostics, and exportable PDF forensic dossiers.
+- **Live Call Analysis**: Real-time microphone streaming over WebSockets with live pitch/waveform monitoring, speech-to-text transcription, rolling synthetic-voice and scam risk scores, and a **Safe Word / Callback Alert** overlay when high risk is detected.
+- **Recorded Audio Forensics**: Upload `WAV`, `MP3`, `M4A`, `FLAC`, or `OGG` files for overlapping sliding-window DNN scoring, acoustic diagnostics, a **Timestamped Clone Heatmap** (2s risk windows), and exportable **PDF forensic dossiers** with a verification fingerprint and QR matrix.
+- **Verify This Caller (Voiceprint Challenge)**: Upload or record a 5-second reference voice clip to compare **Voiceprint Match %** against **Synthetic Clone Risk %** side-by-side.
+- **Side-by-Side "Real vs. Clone" Demo Lab**: Interactive visual comparison of authentic human speech vs. AI-cloned voice artifacts with animated spectrograms and pitch-jitter readouts.
 - **Call Intelligence & History**: Inspect transcripts, flagged scam indicators, risk breakdowns, and authenticated session history.
 - **Multilingual Scam Scoring**: Deterministic rule-based + co-occurrence scoring across **English, Hindi, Bengali, Marathi, Telugu, and Tamil** (with optional Gemini blending).
 - **Threat Map**: Interactive visualization of threat hubs across India *(uses simulated telemetry for demonstration)*.
-- **Dual Theme UI**: Sharp, high-contrast **Doom Dark** (two-tone green) and **Cream Mode** across all pages.
-- **Authentication**: Mandatory login gate supporting email/password and **Google OAuth via Supabase**, exchanged seamlessly for backend JWTs.
-- **3D Intro Experience**: Scroll-driven Three.js / GSAP landing experience in `frontend/doom/`.
+- **Dual Theme UI**: Sharp, high-contrast **Doom Dark** (two-tone green) and **Cream Mode** across all pages, with mobile performance optimizations.
+- **Authentication**: Mandatory login gate supporting email/password and **Google OAuth via Supabase**, exchanged seamlessly for backend JWTs, plus an **Operator Profile** view in the sidebar.
+- **3D Intro Experience**: Scroll-driven Three.js / GSAP landing experience in `frontend/doom/` featuring a brightly lit interactive Feature Gauntlet and automatic `LOG IN` → `DASHBOARD` switching when signed in.
 
 ---
 

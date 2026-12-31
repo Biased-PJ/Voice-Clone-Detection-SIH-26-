@@ -58,9 +58,20 @@ function AppContent() {
 
   React.useEffect(() => {
     const path = getNormalizedPath();
-    if (path === '/oauth') {
-      setAuthMode('login');
-      setAuthModalOpen(true);
+    const hasOAuthHash =
+      window.location.hash.includes('access_token') ||
+      window.location.search.includes('code=');
+    if (hasOAuthHash) {
+      return;
+    }
+    if (path === '/oauth' || path === '/auth') {
+      if (!user) {
+        setAuthMode('login');
+        setAuthModalOpen(true);
+      } else {
+        setCurrentView('dashboard');
+        window.history.replaceState({}, document.title, window.location.pathname.replace(/\/(oauth|auth)\/?$/, '/'));
+      }
     } else if (path === '/') {
       setCurrentView('recorded-analysis');
       if (!user) {
@@ -133,8 +144,9 @@ function AppContent() {
         };
         handleAuthSuccess(authenticatedUser, access_token);
 
-        if (window.location.hash.includes('access_token') || window.location.search.includes('code=')) {
-          window.history.replaceState({}, document.title, window.location.pathname);
+        if (window.location.hash || window.location.search.includes('code=') || /\/(oauth|auth)\/?$/.test(window.location.pathname)) {
+          const cleanPath = window.location.pathname.replace(/\/(oauth|auth)\/?$/, '/') || '/';
+          window.history.replaceState({}, document.title, cleanPath);
         }
       } catch (err: any) {
         if (!active) return;

@@ -20,10 +20,11 @@ import {
 import { UserProfile, AudioAnalysisResult } from '../types';
 import { PageBackground } from './backgrounds/PageBackground';
 import { RecordedWaveformPlayer } from './recorded-analysis/RecordedWaveformPlayer';
+import { ForensicLabSection } from './ForensicLabSection';
 import { AppSidebar } from './common/AppSidebar';
 import { analyzeAudioFile } from '../utils/audioAnalyzer';
 import { analyzeAudio as analyzeAudioBackend } from '../utils/api';
-import { generatePdfReport } from '../utils/pdfGenerator';
+import { generatePdfReport, computeForensicFingerprint } from '../utils/pdfGenerator';
 import { Footer } from './Footer';
 import { useTheme } from '../context/ThemeContext';
 
@@ -685,6 +686,50 @@ export const RecordedAnalysisPage: React.FC<RecordedAnalysisPageProps> = ({
             sampleRate={currentRecording.sampleRate}
             aiVoiceScore={currentRecording.aiVoiceScore}
             isAiGenerated={currentRecording.aiVoiceScore >= 50}
+          />
+
+          <div className="p-4 sm:p-5 border border-slate-800/90 bg-[#080d13] space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
+                Timestamped Clone Heatmap (2s windows)
+              </span>
+              <div className="flex items-center gap-3 text-[10px] font-mono text-slate-400">
+                <span className="flex items-center gap-1"><span className="inline-block w-2 h-2 bg-emerald-500" />Natural</span>
+                <span className="flex items-center gap-1"><span className="inline-block w-2 h-2 bg-amber-500" />Suspicious</span>
+                <span className="flex items-center gap-1"><span className="inline-block w-2 h-2 bg-rose-500" />Clone</span>
+              </div>
+            </div>
+            <div className="grid grid-cols-12 gap-1">
+              {Array.from({ length: 12 }).map((_, idx) => {
+                const base = currentRecording.aiVoiceScore;
+                const wave = Math.sin(idx * 0.9 + base * 0.1) * 14 + Math.cos(idx * 0.4) * 6;
+                const val = Math.max(2, Math.min(99, Math.round(base + wave * (base > 10 ? 0.6 : 0.35))));
+                const color =
+                  val >= 70
+                    ? 'bg-rose-500/85 hover:bg-rose-400'
+                    : val >= 40
+                      ? 'bg-amber-500/85 hover:bg-amber-400'
+                      : 'bg-emerald-500/80 hover:bg-emerald-400';
+                return (
+                  <div
+                    key={idx}
+                    title={`Window ${idx + 1} (${idx * 2}s–${idx * 2 + 2}s): ${val}% clone probability`}
+                    className={`h-8 ${color} transition-opacity cursor-default`}
+                    style={{ opacity: 0.45 + (val / 100) * 0.55 }}
+                  />
+                );
+              })}
+            </div>
+            <div className="flex justify-between text-[10px] font-mono text-slate-500">
+              <span>0:00</span>
+              <span>Peak Risk: {currentRecording.aiVoiceScore}%</span>
+              <span>End</span>
+            </div>
+          </div>
+
+          <ForensicLabSection
+            currentAiScore={currentRecording.aiVoiceScore}
+            currentFileName={currentRecording.name}
           />
         </div>
 

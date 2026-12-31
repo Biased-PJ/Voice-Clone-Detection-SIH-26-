@@ -46,8 +46,8 @@ const throneNavEl = document.getElementById('throne-nav');
 const throneNavBtns = Array.from(document.querySelectorAll('.throne-nav__btn'));
 const throneDoomTitleEl = document.getElementById('throne-doom-title');
 const throneDoomSubtitleEl = document.getElementById('throne-doom-subtitle');
-const battleworldCtaEl = document.getElementById('battleworld-cta');
-const battleworldBtn = document.getElementById('battleworld-btn');
+const LaboratoryCtaEl = document.getElementById('Laboratory-cta');
+const LaboratoryBtn = document.getElementById('Laboratory-btn');
 const supernovaOverlayEl = document.getElementById('supernova-overlay');
 const supernovaCoreEl = document.getElementById('supernova-core');
 const supernovaRingEl = document.getElementById('supernova-ring');
@@ -57,7 +57,7 @@ const supernovaFlashEl = document.getElementById('supernova-flash');
 //   0.000 -> 0.192: Act 1 (3,600px — Auto-scroll synced 1:1 with ~10s DOOM audio)
 //   0.192 -> 0.336: Act 2 (2,700px — DO/OM split, hero shrinks, space, gauntlet appears)
 //   0.336 -> 0.800: Act 3 (8,700px — Zoom into 6 gauntlet crystals + 6 features, then snap.mp3)
-//   0.800 -> 1.000: Act 4 (3,750px — Auto-scroll throne.jpg top->bottom, stop at bottom, show nav + D.O.O.M. + Enter BattleWorld)
+//   0.800 -> 1.000: Act 4 (3,750px — Auto-scroll throne.jpg top->bottom, stop at bottom, show nav + D.O.O.M. + Enter Laboratory)
 const ACT1_END_PROGRESS = 0.192;
 const ACT3_START_PROGRESS = 0.336;
 const ACT3_END_PROGRESS = 0.8;
@@ -656,7 +656,7 @@ function buildScrollTimeline() {
         const showFinaleUi = self.progress >= 0.915;
         const isAtEnd = self.progress >= 0.985;
         throneNavEl.classList.toggle('is-visible', showFinaleUi);
-        battleworldCtaEl.classList.toggle('is-visible', showFinaleUi);
+        LaboratoryCtaEl.classList.toggle('is-visible', showFinaleUi);
         throneStageEl.classList.toggle('is-interactive', self.progress >= ACT3_END_PROGRESS);
         setHudMode(isAtEnd ? 'replay' : 'skip');
 
@@ -1102,7 +1102,7 @@ function buildScrollTimeline() {
   );
 
   tl.to(
-    battleworldCtaEl,
+    LaboratoryCtaEl,
     {
       opacity: 1,
       y: 0,
@@ -1251,9 +1251,9 @@ function resetSnapFinale() {
   gsap.set(throneNavEl, { opacity: 0, y: -14 });
   gsap.set(throneDoomTitleEl, { opacity: 0, y: 24, scale: 0.95 });
   gsap.set(throneDoomSubtitleEl, { opacity: 0, y: 20 });
-  gsap.set(battleworldCtaEl, { opacity: 0, y: 24 });
+  gsap.set(LaboratoryCtaEl, { opacity: 0, y: 24 });
   throneNavEl.classList.remove('is-visible');
-  battleworldCtaEl.classList.remove('is-visible');
+  LaboratoryCtaEl.classList.remove('is-visible');
   throneStageEl.classList.remove('is-interactive');
   gsap.set(supernovaOverlayEl, { autoAlpha: 0 });
   gsap.set(supernovaCoreEl, { opacity: 0, scale: 0.05 });
@@ -1504,7 +1504,7 @@ function skipToEnd() {
     introTrigger.animation.progress(1, true);
   }
   throneNavEl.classList.add('is-visible');
-  battleworldCtaEl.classList.add('is-visible');
+  LaboratoryCtaEl.classList.add('is-visible');
   throneStageEl.classList.add('is-interactive');
   lockDoomHeroMode();
 }
@@ -1542,7 +1542,7 @@ const getFrontendBaseUrl = () => {
   return import.meta.env.PROD ? '/app' : 'http://127.0.0.1:3000';
 };
 
-battleworldBtn.addEventListener('click', (event) => {
+LaboratoryBtn.addEventListener('click', (event) => {
   event.stopPropagation();
   window.location.assign(`${getFrontendBaseUrl()}/`);
 });
@@ -1603,6 +1603,21 @@ footerNavBtns.forEach((btn) => {
   });
 });
 
+const isUserLoggedIn = () => {
+  try {
+    return Boolean(localStorage.getItem('voiceguardian_user'));
+  } catch {
+    return false;
+  }
+};
+
+// Update LOG IN -> DASHBOARD when already authenticated
+throneNavBtns.forEach((btn) => {
+  if (btn.dataset.nav === 'login' && isUserLoggedIn()) {
+    btn.textContent = 'DASHBOARD';
+  }
+});
+
 throneNavBtns.forEach((btn) => {
   btn.addEventListener('click', (event) => {
     event.stopPropagation();
@@ -1614,7 +1629,8 @@ throneNavBtns.forEach((btn) => {
         window.location.assign('/?skipIntro=1');
       }
     } else if (section === 'login') {
-      window.location.assign(`${getFrontendBaseUrl()}/oauth`);
+      const targetPath = isUserLoggedIn() ? '/' : '/oauth';
+      window.location.assign(`${getFrontendBaseUrl()}${targetPath}`);
     } else if (section === 'about') {
       window.location.assign('/about.html');
     }
@@ -1882,24 +1898,28 @@ function initGauntletShowcase(sourceScene) {
   showcaseRenderer.setSize(width, height, false);
   showcaseRenderer.outputColorSpace = THREE.SRGBColorSpace;
   showcaseRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-  showcaseRenderer.toneMappingExposure = 1.95;
+  showcaseRenderer.toneMappingExposure = 2.45;
 
-  const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444455, 1.8);
+  const hemiLight = new THREE.HemisphereLight(0xffffff, 0xfff3d6, 3.0);
   showcaseScene.add(hemiLight);
 
-  const ambientLight = new THREE.AmbientLight(0xffffff, 2.2);
+  const ambientLight = new THREE.AmbientLight(0xffffff, 3.4);
   showcaseScene.add(ambientLight);
 
-  const keyLight = new THREE.DirectionalLight(0xfff5e0, 3.2);
+  const keyLight = new THREE.DirectionalLight(0xfff8e8, 4.5);
   keyLight.position.set(2.8, 3.6, 5.2);
   showcaseScene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight(0xffffff, 2.4);
-  fillLight.position.set(-3.2, 1.5, 4.5);
+  const fillLight = new THREE.DirectionalLight(0xf0f9ff, 3.8);
+  fillLight.position.set(-3.2, 1.8, 4.8);
   showcaseScene.add(fillLight);
 
-  const rimLight = new THREE.PointLight(0xffffff, 2.8, 18);
-  rimLight.position.set(0, 2.2, 3.5);
+  const bottomBounce = new THREE.DirectionalLight(0xffe8b5, 2.4);
+  bottomBounce.position.set(0, -3.5, 3.8);
+  showcaseScene.add(bottomBounce);
+
+  const rimLight = new THREE.PointLight(0xffffff, 4.0, 22);
+  rimLight.position.set(0, 2.2, 3.8);
   showcaseScene.add(rimLight);
 
   const modelClone = sourceScene.clone(true);

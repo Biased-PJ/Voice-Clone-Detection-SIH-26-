@@ -138,10 +138,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setError(null);
     setGoogleLoading(true);
     try {
+      const cleanRedirect = `${window.location.origin}${window.location.pathname.startsWith('/app') ? '/app/' : '/'}`;
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
-          redirectTo: window.location.origin + window.location.pathname,
+          redirectTo: cleanRedirect,
         },
       });
       if (oauthError) {

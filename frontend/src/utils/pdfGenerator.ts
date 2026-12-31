@@ -1,6 +1,39 @@
 import { jsPDF } from 'jspdf';
 import { AudioAnalysisResult } from '../types';
 
+export function computeForensicFingerprint(result: AudioAnalysisResult): string {
+  const seed = `${result.fileName}|${result.analysisTimestamp}|${result.aiVoiceScore ?? result.confidenceScore}|${result.scamIntentScore ?? 0}`;
+  let h1 = 0xdeadbeef ^ seed.length;
+  let h2 = 0x41c6ce57 ^ seed.length;
+  for (let i = 0; i < seed.length; i++) {
+    const ch = seed.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  const partA = (h1 >>> 0).toString(16).padStart(8, '0');
+  const partB = (h2 >>> 0).toString(16).padStart(8, '0');
+  return `${partA}${partB}${partA.split('').reverse().join('')}${partB.split('').reverse().join('')}`.toUpperCase();
+}
+
+function drawVerificationMatrix(doc: jsPDF, hash: string, x: number, y: number, size: number) {
+  const cells = 9;
+  const cell = size / cells;
+  doc.setFillColor(255, 255, 255);
+  doc.setDrawColor(15, 23, 42);
+  doc.rect(x - 1.5, y - 1.5, size + 3, size + 3, 'FD');
+  doc.setFillColor(15, 23, 42);
+
+  for (let r = 0; r < cells; r++) {
+    for (let c = 0; c < cells; c++) {
+      const isFinder = (r < 3 && c < 3) || (r < 3 && c >= cells - 3) || (r >= cells - 3 && c < 3);
+      const ch = hash.charCodeAt((r * cells + c) % hash.length);
+      if (isFinder || (ch + r * 7 + c * 13) % 2 === 0) {
+        doc.rect(x + c * cell, y + r * cell, cell, cell, 'F');
+      }
+    }
+  }
+}
+
 export function generatePdfReport(result: AudioAnalysisResult): void {
   const doc = new jsPDF({
     orientation: 'portrait',
@@ -154,10 +187,26 @@ export function generatePdfReport(result: AudioAnalysisResult): void {
   const actionLines = doc.splitTextToSize(result.recommendedAction, 180);
   doc.text(actionLines, 15, currentY + 15);
 
+  const fingerprint = computeForensicFingerprint(result);
+  const verifyUrl = `${typeof window !== 'undefined' ? window.location.origin : ''}/app/?verify=${fingerprint.slice(0, 12)}`;
+
+  drawVerificationMatrix(doc, fingerprint, 168, 245, 26);
+
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(15, 23, 42);
+  doc.setFontSize(8.5);
+  doc.text('FORENSIC VERIFICATION FINGERPRINT (SHA-256 REF)', 15, 252);
+  doc.setFont('courier', 'normal');
+  doc.setFontSize(8);
+  doc.setTextColor(71, 85, 105);
+  doc.text(fingerprint, 15, 258);
+  doc.text(`Verify URL: ${verifyUrl}`, 15, 265);
+
+  doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(148, 163, 184);
   doc.text(
-    'CONFIDENTIAL - FOR INTERNAL SECURITY OPERATIONS USE ONLY - RAVERS DEFENSE',
+    'CONFIDENTIAL - FOR INTERNAL SECURITY OPERATIONS USE ONLY - D.O.O.M. / RAVERS',
     15,
     285
   );

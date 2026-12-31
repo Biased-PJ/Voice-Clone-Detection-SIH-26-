@@ -1048,6 +1048,35 @@ export const LiveAnalysisPage: React.FC<LiveAnalysisPageProps> = ({
 
       <main className="relative z-10 flex-1 max-w-[1360px] w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col lg:flex-row gap-6 items-start">
         <div className="flex-1 w-full flex flex-col gap-6">
+          {(scenario.aiVoiceScore >= 70 || scenario.scamIntentScore >= 70) && (
+            <div
+              role="alert"
+              className="p-4 border-l-4 border-rose-500 border border-rose-500/40 bg-rose-500/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+            >
+              <div className="flex items-start gap-3">
+                <ShieldAlert className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                <div>
+                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-rose-300">
+                    High Clone / Scam Risk Detected
+                  </div>
+                  <p className="text-xs text-slate-200 mt-0.5">
+                    Do not share OTPs, passwords, or transfer money. Hang up, call back on a saved
+                    number, or ask a pre-shared family/team safe word.
+                  </p>
+                </div>
+              </div>
+              {isCallActive && (
+                <button
+                  type="button"
+                  onClick={() => setIsCallActive(false)}
+                  className="px-3 py-1.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-mono font-bold uppercase shrink-0 cursor-pointer"
+                >
+                  End Call
+                </button>
+              )}
+            </div>
+          )}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-5 rounded-2xl bg-[#080d13] border border-slate-800/90 shadow-[0_4px_24px_rgba(0,0,0,0.25)] flex flex-col justify-between">
               <div className="flex items-center justify-between pb-2 border-b border-slate-800/70">
